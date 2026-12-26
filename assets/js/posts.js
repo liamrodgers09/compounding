@@ -1,6 +1,14 @@
 // Published entries. Run python3 scripts/refresh.py after editing.
 var POSTS = [
   {
+    "title": "I Built a Study Site. My School Wanted a Fishing Game.",
+    "date": "2026-12-25",
+    "url": "posts/i-built-a-study-site.html",
+    "excerpt": "I never really launched it. People saw me playtesting at school and started asking for the site name. Before I knew it, students from freshmen to seniors were playing and stopping me in the halls to talk about it.",
+    "topic": "Field Notes",
+    "readingMinutes": 3
+  },
+  {
     "title": "Cash vs. Stock: What I Found in 45 Acquisitions",
     "updated": "2026-09-05",
     "revision": "Added the actual sample counts for each window, confidence intervals, and downloadable original and corrected data. Clarified that eleven of the twelve selected entries had reported financing checks, removed the unconfirmed 54% filtering figure, and narrowed the conclusions. The previously published group means and gap p-values are unchanged.",
