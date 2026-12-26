@@ -3,7 +3,7 @@
    One stylesheet for the whole site. Edit the variables in :root to
    re-skin everything (colors, fonts, spacing) in one place.
 
-   The Ledger look (cream paper, purple ink and rules) is set at the end of the
+   The Ledger look (dark purple pages, cream and pink accents) is set at the end of the
    file, under "Ledger". Change its variables to change the whole site.
    ========================================================================= */
 
@@ -1626,25 +1626,31 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 }
 
 /* =========================================================================
-   Ledger: an accountant's worksheet. Green paper, ruled openings, a red
-   margin, and a double underline under totals. --navy is the dark green
-   used for headings; the name is left over from the old palette.
+   Ledger: ruled openings, a double margin line, and a double underline under
+   totals. Dark purple pages, cream text and buttons, pink links and lines.
+   --navy is the heading color (cream); the name is left over from an old palette.
    ========================================================================= */
 :root {
-  color-scheme: light;
-  --bg: #f6efdf; --surface: #fcf8ee; --navy: #331a4d; --navy-soft: #210f35;
-  --ink: #2a2233; --ink-soft: #50465e; --muted: #695e75; --line: #d8cab2;
-  --accent: #7a3fa8; --accent-dark: #5f2c8a; --accent-soft: #fcf8ee;
-  --gain: #2d7a55; --loss: #b3372f; --header-bg: rgba(246, 239, 223, .94);
-  --cta-bg: #331a4d; --cta-bg-hover: #210f35; --cta-text: #fcf8ee;
-  --footer-bg: #331a4d; --footer-text: #d9cce6; --footer-strong: #fff; --footer-note: #ab98c0;
-  --callout-border: #d8cab2; --callout-text: #50465e; --radius: 0px;
+  color-scheme: dark;
+  --bg: #201a28; --surface: #2c2536; --navy: #fbf1dd; --navy-soft: #fff;
+  --ink: #efe5dc; --ink-soft: #d5c7d8; --muted: #b9a7c3; --line: #4c4357;
+  --accent: #f59ac2; --accent-dark: #ffb8d5; --accent-soft: #342c3f;
+  --gain: #7fd6a8; --loss: #ff806e; --header-bg: rgba(32, 26, 40, .95);
+  --cta-bg: #fbf1dd; --cta-bg-hover: #ffb8d5; --cta-text: #201a28;
+  --footer-bg: #16121c; --footer-text: #d5c7d8; --footer-strong: #fbf1dd; --footer-note: #a892b5;
+  --callout-border: #4c4357; --callout-text: #d5c7d8; --radius: 0px;
+  --margin-line: #b9608b; --rule: #2b2434; --paper: #fcf8ee;
   --shadow-sm: none; --shadow-md: none;
   --font-serif: "Besley", Georgia, serif; --font-sans: "Public Sans", system-ui, sans-serif;
 }
+/* A cream band: the same page with the colors turned around */
+.spotlight {
+  --bg: #f6efdf; --surface: #f6efdf; --navy: #3a3046; --ink: #2a2233; --ink-soft: #50465e; --muted: #695e75;
+  --line: #d8cab2; --accent: #b02a6b; --accent-dark: #982059; color: var(--ink);
+}
 .hero, .page-head {
-  background: linear-gradient(90deg, transparent calc(50% - 32.6rem), #b9a0cf 0 calc(50% - 32.5rem), transparent 0 calc(50% - 32.3rem), #b9a0cf 0 calc(50% - 32.2rem), transparent 0),
-    repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px);
+  background: linear-gradient(90deg, transparent calc(50% - 32.6rem), var(--margin-line) 0 calc(50% - 32.5rem), transparent 0 calc(50% - 32.3rem), var(--margin-line) 0 calc(50% - 32.2rem), transparent 0),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
 }
 .hero__title, .page-head__title, .post__title { font-weight: 600; letter-spacing: -.025em; }
 /* Totals get the bookkeeper's double underline */
@@ -1652,14 +1658,14 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 .calc__results .calc__big { border-bottom-width: 9px; margin-bottom: 1.2rem; }
 .post-rows, .pullquote { border-top: 2px solid var(--navy); }
 .pullquote { border-bottom: 5px double var(--navy); }
-.post-row__main { border-left: 1px solid #b9a0cf; padding-left: 1.4rem; }
+.post-row__main { border-left: 1px solid var(--margin-line); padding-left: 1.4rem; }
 .post__body p, .prose p, .prose li { font-size: 1.06rem; }
-.is-sleep, .vbar__track i { background: #9a7fb8; }
+.is-sleep, .vbar__track i { background: #9c8fad; }
 .is-work, .vbar.is-mine .vbar__track i { background: var(--navy); }
 
 .mini-calc__out b { display: inline-block; line-height: 1; }
 
-/* Red and green are kept for losses and gains, so growth is purple */
+/* Red and green are kept for losses and gains, so growth is pink */
 .growth path, .growth__dot { stroke: var(--accent); }
 .growth .growth__area { fill: var(--accent); fill-opacity: .13; }
 .spark--gold { fill: var(--navy); }
@@ -1680,9 +1686,9 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 /* Compounding calculator */
 .race { width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
 .race path { fill: none; stroke-width: 3; }
-.race .race__now { stroke: var(--gain); }
+.race .race__now { stroke: var(--navy); }
 .race .race__later { stroke: var(--accent); }
-.race .race__fill { fill: var(--gain); fill-opacity: .12; stroke: none; }
+.race .race__fill { fill: var(--navy); fill-opacity: .12; stroke: none; }
 .race line { stroke: var(--line); }
 .race text { font-size: 13px; fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .key { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .8rem 0 0; padding: 0; list-style: none; font-size: .9rem; color: var(--ink-soft); }
@@ -1691,7 +1697,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 .calc__check input { width: 1.2rem; height: 1.2rem; accent-color: var(--navy); }
 .split { display: flex; height: 1.6rem; margin: .9rem 0 .7rem; }
 .split i { background: var(--navy); }
-.split i + i { background: var(--gain); opacity: .55; }
+.split i + i { background: var(--accent); }
 
 /* Scoreboard */
 .score { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -1712,7 +1718,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 .words { margin: 0; border-top: 2px solid var(--navy); }
 .word { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
 .word dt { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; color: var(--navy); }
-.word dd { margin: 0; padding-left: 1.4rem; border-left: 1px solid #b9a0cf; }
+.word dd { margin: 0; padding-left: 1.4rem; border-left: 1px solid var(--margin-line); }
 .word dd p { margin: 0 0 .4rem; max-width: 40rem; }
 .word dd a { font-size: .9rem; }
 
@@ -1736,7 +1742,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 main { overflow-x: clip; }
 .post { padding-top: 0; --margin: calc(50% - 23.1rem); }
 .post__header { position: relative; padding-block: clamp(2rem, 5vw, 3.2rem) 1.4rem; margin-bottom: 1.4rem; }
-.post__header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, transparent var(--margin), #b9a0cf var(--margin) calc(var(--margin) + 1px), transparent 0 calc(var(--margin) + 4px), #b9a0cf 0 calc(var(--margin) + 5px), transparent 0), repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px); }
+.post__header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, transparent var(--margin), var(--margin-line) var(--margin) calc(var(--margin) + 1px), transparent 0 calc(var(--margin) + 4px), var(--margin-line) 0 calc(var(--margin) + 5px), transparent 0), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
 .post { position: relative; z-index: 0; }
 .post__footer { max-width: var(--measure); }
 .post__body .callout p { margin: 0; }
@@ -1751,7 +1757,7 @@ main { overflow-x: clip; }
 }
 @media (max-width: 800px) { .post { --margin: 7px; } }
 @media (max-width: 1120px) {
-  .hero, .page-head { background: linear-gradient(90deg, transparent 7px, #b9a0cf 7px 8px, transparent 8px 11px, #b9a0cf 11px 12px, transparent 12px), repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px); }
+  .hero, .page-head { background: linear-gradient(90deg, transparent 7px, var(--margin-line) 7px 8px, transparent 8px 11px, var(--margin-line) 11px 12px, transparent 12px), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); }
 }
 @media (max-width: 700px) {
   .race text { font-size: 19px; }
@@ -1775,7 +1781,8 @@ main { overflow-x: clip; }
 .post__no { margin-bottom: .2rem; }
 
 /* Charts in posts */
-.post__image { background: var(--surface); }
+/* Chart images stay on cream paper */
+.post__image { background: var(--paper); }
 .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .deal-bars { list-style: none; margin: 0; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); font: .92rem/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
 .post__body .deal-bars li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 4rem; gap: .8rem; align-items: center; margin: 0; padding-block: .35rem; font-size: .92rem; }
