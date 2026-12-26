@@ -6,7 +6,6 @@ var POSTS = [
     "url": "posts/the-neet-lifestyle.html",
     "excerpt": "No job, no school, no boss, and somehow a private jet. I looked at the odds of trading your way there, who is really paying for the cars, and what it would cost to do it for real.",
     "topic": "Field Notes",
-    "draft": true,
     "readingMinutes": 6
   },
   {
