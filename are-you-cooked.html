@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Are You Cooked? · Compounding</title>
+  <meta name="description" content="See how often your money goal would have worked since 1928, then live through a real stretch of history and find out if you would panic." />
+  <meta name="theme-color" content="#201a28" />
+  <link rel="icon" href="favicons/favicon.ico?v=20270102" sizes="any" />
+  <link rel="icon" href="favicons/favicon.svg?v=20270102" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16.png?v=20270102" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png?v=20270102" />
+  <link rel="apple-touch-icon" href="favicons/apple-touch-icon.png?v=20270102" />
+
+  <link rel="canonical" href="https://compoundingwithliam.com/are-you-cooked.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Compounding" />
+  <meta property="og:url" content="https://compoundingwithliam.com/are-you-cooked.html" />
+  <meta property="og:title" content="Are you cooked?" />
+  <meta property="og:description" content="See how often your money goal would have worked since 1928, then live through a real stretch of history and find out if you would panic." />
+  <meta name="twitter:title" content="Are you cooked?" />
+  <meta name="twitter:description" content="See how often your money goal would have worked since 1928, then live through a real stretch of history and find out if you would panic." />
+
+  <meta property="og:image" content="https://compoundingwithliam.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://compoundingwithliam.com/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270108" />
+<link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="feed.xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Compounding, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 26 C12 25, 19 20, 28 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="28" cy="7" r="3" fill="var(--accent)" />
+        </svg>
+        <span class="brand__word">Compounding</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="tools.html" class="is-active">Tools</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Goal checker</p>
+        <h1 class="page-head__title">Are you cooked?</h1>
+        <p class="page-head__lead">Cooked is slang for "in trouble." Put in your money goal, whether that is your first $100,000 or retiring, and see how often a plan like yours has worked since 1928. Then play it out and find out if you would panic.</p>
+      </div>
+    </section>
+
+    <section class="section calc">
+      <noscript><div class="container"><p>This tool needs JavaScript.</p></div></noscript>
+      <div class="container calc__grid" id="cooked-app" hidden>
+        <form class="calc__inputs" id="cooked-form" autocomplete="off">
+          <p class="calc__bar" aria-hidden="true"><b id="cooked-bar"></b> cooked: <span id="cooked-bar-word"></span></p>
+          <p class="cooked__pick" id="cooked-pick-1">Start from an example</p>
+          <div class="chips" id="cooked-examples" role="group" aria-labelledby="cooked-pick-1">
+            <button class="topic-filter" type="button" data-example="school">In school</button>
+            <button class="topic-filter" type="button" data-example="working">Working</button>
+            <button class="topic-filter" type="button" data-example="later">Closer to retiring</button>
+          </div>
+          <p class="cooked__pick" id="cooked-pick-2">Pick a goal, or type your own below</p>
+          <div class="chips" id="cooked-goals" role="group" aria-labelledby="cooked-pick-2">
+            <button class="topic-filter" type="button" data-goal="100000">First $100k</button>
+            <button class="topic-filter" type="button" data-goal="1000000">$1 million</button>
+            <button class="topic-filter" type="button" data-goal="1250000">Retire on $50k a year</button>
+            <button class="topic-filter" type="button" data-goal="1670000">Quit working early</button>
+            <button class="topic-filter" type="button" data-goal="33330000">Private jets</button>
+          </div>
+          <div id="cooked-fields"></div>
+          <p class="cooked__hint">Count everything meant for this goal, including retirement accounts like a 401(k) or IRA. Add any employer match to the monthly amount.</p>
+        </form>
+        <div class="calc__results">
+          <p class="calc__label" id="cooked-label"></p>
+          <p class="calc__big cooked__big"><span id="cooked-big"></span> <small>cooked</small></p>
+          <div class="cooked__heat" aria-hidden="true"><i id="cooked-heat"></i></div>
+          <p class="cooked__verdict" id="cooked-verdict"></p>
+          <p class="calc__sub" id="cooked-sub"></p>
+          <div class="cooked__cta"><button class="button" type="button" id="cooked-play">Play it out</button><p id="cooked-play-note"></p></div>
+          <div class="calc__tile" id="cooked-history">
+            <h2>If you had started in the past</h2>
+            <p class="calc__mid" id="cooked-count"></p>
+            <div class="cooked__years" id="cooked-years" role="img"></div>
+            <ul class="key"><li><i class="cooked__key is-made"></i>Made it</li><li><i class="cooked__key"></i>Fell short</li></ul>
+            <p id="cooked-span"></p>
+          </div>
+          <div class="calc__tile" id="cooked-fixes"><h2 id="cooked-fix-title"></h2><ul class="cooked__fixes" id="cooked-list"></ul></div>
+          <div class="calc__share"><button class="button button--ghost" type="button" id="cooked-share">Copy my result</button><span id="cooked-share-status" role="status"></span></div>
+        </div>
+      </div>
+      <p class="sr-only" id="cooked-live" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section play" id="play" aria-labelledby="play-title" hidden>
+      <div class="play__confetti" id="play-confetti" aria-hidden="true"></div>
+      <div class="container play__grid">
+        <div>
+          <ul class="play__stats">
+            <li><span>Age</span><b id="play-age"></b></li>
+            <li><span id="play-where"></span><b id="play-money"></b></li>
+            <li><span>Goal</span><b id="play-goal"></b></li>
+          </ul>
+          <svg class="race play__chart" id="play-chart" viewBox="0 0 520 250" aria-hidden="true"><g id="play-plot"></g><g id="play-marks"></g><g id="play-head"><circle class="play__ring" r="6"/><circle r="5"/></g></svg>
+          <ul class="key"><li><i style="background:var(--navy)"></i>You</li><li><i style="background:var(--loss)"></i>A big drop</li><li><i style="background:var(--muted)"></i>In cash</li><li id="play-key-still" hidden><i style="background:var(--accent)"></i>Doing nothing</li></ul>
+        </div>
+        <div class="play__side">
+          <h2 class="play__title" id="play-title" tabindex="-1"></h2>
+          <div id="play-run"><p>The years are real. I will tell you which ones at the end.</p><button class="topic-filter" type="button" id="play-skip">Skip to the next big moment</button></div>
+          <div id="play-ask" hidden><p id="play-text"></p><div class="chips" id="play-options"></div><p class="cooked__hint" id="play-buynote">Buying more doubles what you add each month for one year.</p></div>
+          <div id="play-end" hidden>
+            <p class="play__lived" id="play-lived"></p>
+            <p id="play-sum"></p>
+            <ul class="cooked__fixes" id="play-rows"></ul>
+            <div class="calc__share"><button class="button" type="button" id="play-again">Play again</button><button class="button button--ghost" type="button" id="play-share">Copy my result</button><span id="play-share-status" role="status"></span></div>
+            <p class="cooked__hint" id="play-tally"></p>
+            <div class="calc__tile"><h3>Was that luck?</h3><p id="play-luck"></p></div>
+            <details class="calc__tile" id="play-moves-tile"><summary>See every move you made</summary><ul class="play__moves" id="play-moves"></ul></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section"><div class="container"><div class="prose calc-notes">
+      <h2>How the rating works</h2>
+      <p>I take your plan and pretend you started it in 1928, then 1929, and so on, using what the S&amp;P 500 really did each year. The percentage is how often you would have missed the goal. "Good odds" means it worked at least 3 out of 4 times.</p>
+      <p>Everything is in today's dollars, with inflation already taken out. So $1 million here means what $1 million buys now. It also assumes the amount you put away goes up with prices every year.</p>
+      <p>The retirement goals are rules of thumb. "Retire on $50k a year" is $1.25 million, which means spending 4% of it a year for about 30 years. "Quit working early" is $1.67 million, the same $50,000 at a more careful 3%, because the money has to last longer. "Private jets" is $1 million a year at 3%. The math is in <a href="posts/the-neet-lifestyle.html">my post on living without a job</a>.</p>
+      <p>"Play it out" picks one of those stretches at random. It stops when the market fell at least 10% or rose at least 30% in a year, after inflation. If you sell, your money earns what 3-month Treasury bills paid, which is close to a savings account.</p>
+      <h2>What this leaves out</h2>
+      <p>It assumes all of your money, including what you have saved, is in a fund that tracks the S&amp;P 500, and that you never stop or sell. People close to retiring often hold bonds too, which swing less and usually grow less. It ignores taxes, fees, Social Security and pensions. The stretches overlap, so they are not separate tries, and the future does not have to look like the past.</p>
+      <p>It only rates the plan you typed in today. It does not know about a raise, a house, a business or anything else that could change it. Your numbers stay on your device, and this is not financial advice.</p>
+      <p>Market data is from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Aswath Damodaran at NYU Stern</a>, 1928 to 2025.</p>
+    </div></div></section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">Compounding</p>
+      <nav aria-label="Footer">
+        <ul class="site-footer__nav">
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="feed.xml">RSS feed</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__note">Written by Liam Rodgers in Charleston, South Carolina.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calculator.js?v=20270108"></script>
+  <script src="assets/js/cooked.js?v=20270108"></script>
+  <script src="assets/js/cooked-play.js?v=20270108"></script>
+  <script src="assets/js/main.js?v=20270108"></script>
+  <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

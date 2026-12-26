@@ -1734,7 +1734,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
   .score td.is-wait { grid-column: 2 / -1; }
 }
 
-.tool-pair { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.tool-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 .tool-pair a { padding-top: 1rem; border-top: 2px solid var(--navy); color: inherit; text-decoration: none; }
 .tool-pair h3 { font-size: 1.35rem; text-wrap: balance; }
 .tool-pair a:hover h3 { color: var(--accent-dark); }
@@ -1867,3 +1867,90 @@ a:hover .card__arrow, a:focus-visible .card__arrow { transform: translateX(4px);
 .signup__note { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); }
 @media (max-width: 720px) { .section .signup { grid-template-columns: 1fr; } .signup__row { flex-direction: column; } }
 @media print { .signup { display: none; } }
+
+/* "Are you cooked?" goal checker */
+#cooked-goals { margin-bottom: .8rem; }
+.calc__results .cooked__big small { font-size: .3em; letter-spacing: -.01em; }
+.cooked__heat { height: 10px; background: var(--accent-soft); }
+.cooked__heat i { display: block; height: 100%; background: var(--accent); }
+.calc__results .cooked__verdict { margin-top: 1.1rem; font-family: var(--font-serif); font-size: 2rem; line-height: 1.2; color: var(--navy); }
+.cooked__years { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 4px; margin: .7rem 0 .9rem; }
+.cooked__years i { aspect-ratio: 1; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cooked__years i.is-made, .key .cooked__key.is-made { background: var(--navy); box-shadow: none; }
+.key .cooked__key { width: .85rem; height: .85rem; background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.calc__tile .key { margin-bottom: .6rem; }
+.cooked__fixes { list-style: none; margin: .4rem 0 0; padding: 0; }
+.cooked__fixes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.cooked__fixes b { font-family: var(--font-serif); font-weight: 500; font-size: 1.45rem; color: var(--accent-dark); text-align: right; }
+.cooked__fixes p { grid-column: 1 / -1; }
+.cooked__pick { margin: 0 0 .5rem; font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
+#cooked-examples { margin-bottom: 1.3rem; }
+.cooked__hint { margin: .6rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+.cooked__cta { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; }
+.cooked__cta .button { flex: none; cursor: pointer; }
+.cooked__cta .button:disabled { opacity: .45; cursor: not-allowed; }
+.cooked__cta p { font-size: .95rem; color: var(--ink-soft); }
+/* "Play it out" */
+.play { background: var(--surface); border-block: 1px solid var(--line); scroll-margin-top: 4rem; }
+.play__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+.play__stats { display: grid; grid-template-columns: auto 1fr auto; gap: 1.8rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.play__stats span { display: block; font-size: .85rem; color: var(--ink-soft); }
+.play__stats b { font-family: var(--font-serif); font-weight: 500; font-size: 1.5rem; color: var(--navy); font-variant-numeric: lining-nums tabular-nums; }
+.play__chart .play__goal { stroke: var(--gain); stroke-dasharray: 5 5; }
+.play__chart circle { fill: var(--navy); stroke: var(--surface); stroke-width: 2; }
+.play__chart circle.is-sell { fill: var(--loss); }
+.play__title { margin: 0 0 .7rem; font-size: 1.9rem; line-height: 1.2; text-wrap: balance; outline: none; }
+.play__side { min-height: 17rem; }
+.play__side p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.play__side .play__lived { margin-bottom: .2rem; font-family: var(--font-serif); font-size: 1.3rem; color: var(--accent-dark); }
+.play__side .cooked__fixes p { margin: 0; }
+.play__side h3 { margin: 0 0 .5rem; font-family: var(--font-sans); font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
+.play .topic-filter:hover { border-color: var(--accent); }
+.play .topic-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.play__moves { margin: 0; padding: 0; list-style: none; font-size: .95rem; }
+.play__moves li { padding: .55rem 0; border-top: 1px solid var(--line); }
+.play__moves li:first-child { border-top: 0; }
+.play__moves b { display: block; color: var(--navy); font-weight: 600; }
+.play__moves span { color: var(--ink-soft); }
+@media (max-width: 860px) { .play__grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .play__stats { gap: 1.2rem; } .play__stats b { font-size: 1.2rem; } }
+.play__side summary { font-size: .95rem; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
+.play__moves { margin-top: .6rem; }
+.play__side .cooked__hint { margin-top: .9rem; }
+.play { position: relative; overflow: hidden; }
+.play .container { position: relative; }
+.race .race__now.is-drop { stroke: var(--loss); }
+.race .race__now.is-cash { stroke: var(--muted); stroke-dasharray: 3 5; }
+.race.play__chart path { stroke-linecap: round; stroke-linejoin: round; }
+.play__chart .play__ring { fill: none; stroke: var(--navy); stroke-width: 2; opacity: 0; }
+.play__confetti { position: absolute; inset: 0; pointer-events: none; }
+.play__confetti i { position: absolute; top: -16px; width: 8px; height: 13px; background: var(--accent); opacity: 0; }
+.play__confetti i:nth-child(3n) { background: var(--navy); }
+.play__confetti i:nth-child(3n + 1) { background: var(--gain); width: 7px; height: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  .play__ring { transform-box: fill-box; transform-origin: center; animation: play-ring 1.4s ease-out infinite; }
+  #play-head.is-done .play__ring { animation: none; }
+  #play-marks circle { transform-box: fill-box; transform-origin: center; animation: play-mark .45s cubic-bezier(.34, 1.6, .64, 1) both; }
+  .play__title.is-in { animation: play-in .4s cubic-bezier(.22, .61, .36, 1) both; }
+  #play-options button { animation: play-in .35s cubic-bezier(.22, .61, .36, 1) calc(.18s + var(--i) * .08s) backwards; }
+  #play-options button, .play .button { transition: transform .15s ease, border-color .15s ease, background-color .15s ease; }
+  #play-options button:hover, .play .button:hover { transform: translateY(-2px); }
+  #play-options button:active, .play .button:active { transform: scale(.96); }
+  #play-rows li { animation: play-in .45s cubic-bezier(.22, .61, .36, 1) calc(var(--i) * .13s) both; }
+  .play.is-crash .play__chart { animation: play-shake .55s linear; }
+  .play::before { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .play.is-crash::before { background: var(--loss); animation: play-glow 1s ease-out; }
+  .play.is-boom::before { background: var(--gain); animation: play-glow 1s ease-out; }
+  .play.is-boom .play__chart { animation: play-lift .7s cubic-bezier(.34, 1.4, .64, 1); }
+  .play.is-crash #play-money { animation: play-hurt 1.2s ease-out; }
+  .play.is-boom #play-money { animation: play-cheer 1.2s ease-out; }
+  .play__confetti i { animation: play-fall var(--fall) cubic-bezier(.3, .2, .7, 1) var(--delay) both; }
+}
+@keyframes play-ring { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(3); } }
+@keyframes play-mark { from { opacity: 0; transform: scale(3); } to { opacity: 1; transform: none; } }
+@keyframes play-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes play-shake { 0%, 100% { transform: none; } 12% { transform: translate(calc(var(--hit) * -1), var(--hit)); } 28% { transform: translate(var(--hit), calc(var(--hit) * -.6)); } 45% { transform: translate(calc(var(--hit) * -.6), calc(var(--hit) * .4)); } 65% { transform: translate(calc(var(--hit) * .4), 0); } 82% { transform: translate(calc(var(--hit) * -.2), 0); } }
+@keyframes play-glow { from { opacity: .2; } to { opacity: 0; } }
+@keyframes play-lift { 0%, 100% { transform: none; } 40% { transform: translateY(-9px); } }
+@keyframes play-hurt { from { color: var(--loss); } }
+@keyframes play-cheer { from { color: var(--gain); } }
+@keyframes play-fall { 0% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sway), 640px) rotate(var(--spin)); } }
