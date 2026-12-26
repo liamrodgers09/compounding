@@ -1,6 +1,15 @@
 // Published entries. Run python3 scripts/refresh.py after editing.
 var POSTS = [
   {
+    "title": "The NEET Lifestyle Is 1 in 1,000,000,000. Being a NEET Is 1 in 5.",
+    "date": "2026-12-30",
+    "url": "posts/the-neet-lifestyle.html",
+    "excerpt": "No job, no school, no boss, and somehow a private jet. I looked at the odds of trading your way there, who is really paying for the cars, and what it would cost to do it for real.",
+    "topic": "Field Notes",
+    "draft": true,
+    "readingMinutes": 6
+  },
+  {
     "title": "FOMO Used to Be a Feeling. Now People Are Using It to Make Millions Off Crypto.",
     "date": "2026-12-26",
     "url": "posts/fomo-used-to-be-a-feeling.html",
