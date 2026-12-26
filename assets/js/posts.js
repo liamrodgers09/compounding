@@ -1,6 +1,14 @@
 // Published entries. Run python3 scripts/refresh.py after editing.
 var POSTS = [
   {
+    "title": "FOMO Used to Be a Feeling. Now People Are Using It to Make Millions Off Crypto.",
+    "date": "2026-12-26",
+    "url": "posts/fomo-used-to-be-a-feeling.html",
+    "excerpt": "Fomo took the hardest parts of trading onchain and hid them behind a social feed. Here is why that works, who is making the money, and what a small trade really costs.",
+    "topic": "Field Notes",
+    "readingMinutes": 6
+  },
+  {
     "title": "Clemson or USC: What Families Actually Pay",
     "date": "2026-12-26",
     "url": "posts/clemson-or-usc.html",

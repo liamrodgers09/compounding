@@ -1797,3 +1797,7 @@ main { overflow-x: clip; }
   .post__body .deal-bars li { grid-template-columns: 6.6rem minmax(0, 1fr) 3.6rem; gap: .5rem; font-size: .84rem; }
   .deal-bars small { display: block; }
 }
+
+/* Optional small logo beside a post title */
+.post__logo { float: right; width: 104px; height: 104px; margin: 6px 0 12px 24px; border-radius: 24px; }
+@media (max-width: 640px) { .post__logo { float: none; display: block; width: 60px; height: 60px; margin: 4px 0 14px; border-radius: 14px; } }
