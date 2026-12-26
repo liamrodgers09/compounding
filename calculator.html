@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Real Hourly Pay Calculator · Compounding</title>
+  <meta name="description" content="Turn any salary or wage into what it really pays per hour, counting crunch weeks, overtime and your commute." />
+  <meta name="theme-color" content="#e9f0e4" />
+  <link rel="icon" href="favicons/favicon.ico" sizes="any" />
+  <link rel="icon" href="favicons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="favicons/apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://compoundingwithliam.com/calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Compounding" />
+  <meta property="og:url" content="https://compoundingwithliam.com/calculator.html" />
+  <meta property="og:title" content="What is that salary really paying you?" />
+  <meta property="og:description" content="Turn any salary or wage into what it really pays per hour, counting crunch weeks, overtime and your commute." />
+  <meta name="twitter:title" content="What is that salary really paying you?" />
+  <meta name="twitter:description" content="Turn any salary or wage into what it really pays per hour, counting crunch weeks, overtime and your commute." />
+
+  <meta property="og:image" content="https://compoundingwithliam.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://compoundingwithliam.com/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
+<link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="feed.xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Compounding, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 26 C12 25, 19 20, 28 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="28" cy="7" r="3" fill="var(--accent)" />
+        </svg>
+        <span class="brand__word">Compounding</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="tools.html" class="is-active">Tools</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Calculator</p>
+        <h1 class="page-head__title">What is that salary really paying you?</h1>
+        <p class="page-head__lead">A salary sounds big until you divide it by the hours. Pick a job or put in your own, and see what the time is worth. It started with my post on <a href="posts/doing-the-math-on-the-100-hour-week.html">the 100-hour week</a>.</p>
+      </div>
+    </section>
+
+    <section class="section calc" id="calculator">
+      <noscript><div class="container"><p>The calculator needs JavaScript. By hand: divide yearly pay by hours per week times weeks worked.</p></div></noscript>
+      <div class="container calc__grid" id="calc-app" hidden>
+        <form class="calc__inputs" id="calc-form" autocomplete="off">
+          <fieldset class="calc__presets">
+            <legend>Start from a job</legend>
+            <div class="chips" id="calc-presets"></div>
+          </fieldset>
+
+          <p class="calc__bar" aria-hidden="true"><b id="r-bar"></b> an hour</p>
+
+          <fieldset class="seg">
+            <legend class="sr-only">How you are paid</legend>
+            <label><input type="radio" name="mode" value="salary" checked /><span>Yearly salary</span></label>
+            <label><input type="radio" name="mode" value="hourly" /><span>Hourly wage</span></label>
+          </fieldset>
+
+          <div id="calc-fields"></div>
+        </form>
+
+        <div class="calc__results">
+          <div class="calc__hero">
+            <p class="calc__label" id="r-label">Your real hourly pay</p>
+            <p class="calc__big" id="r-hourly"></p>
+            <p class="calc__sub" id="r-sub"></p>
+          </div>
+          <div class="calc__tile" id="r-extra"></div>
+          <div class="calc__tile">
+            <div class="calc__tilehead">
+              <h2>Your 168-hour week</h2>
+              <div class="seg seg--small" id="week-toggle" role="group" aria-label="Which week to show">
+                <button type="button" data-week="normal" aria-pressed="true">Normal</button>
+                <button type="button" data-week="crunch" aria-pressed="false">Crunch</button>
+              </div>
+            </div>
+            <div class="week" id="r-week" role="img"></div>
+            <ul class="week__key" id="r-key"></ul>
+          </div>
+          <div class="calc__share">
+            <button type="button" class="button button--ghost" id="calc-share">Copy a link to this result</button>
+            <span id="calc-share-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="calc-live" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section versus" id="versus" hidden>
+      <div class="container">
+        <div class="section__head"><h2 class="section__title">Put it next to another job</h2></div>
+        <div class="chips" id="vs-presets"></div>
+        <div class="versus__custom" id="vs-fields"></div>
+        <div class="versus__bars" id="vs-bars"></div>
+        <p class="versus__line" id="vs-line"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container"><div class="prose calc-notes">
+        <h2>Per hour is not the whole story</h2>
+        <p>When I ran this for banking, the pay for year one lost to tech and tied with consulting. People take the job anyway, because of <a href="posts/doing-the-math-on-the-100-hour-week.html">the door that years three through five walk through</a>. This page can tell you what an hour pays. It can't tell you where the job leads.</p>
+        <h2>Where the numbers come from</h2>
+        <ul>
+          <li>Banker, consultant and software engineer use the ranges from my July 2026 post. The split between normal and crunch weeks is an example that averages out to that post's 80 hours.</li>
+          <li>Nurse and high school teacher pay are May 2025 medians from the <a href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm">Bureau of Labor Statistics</a> (<a href="https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm">teachers</a>). The teacher's 50 hours come from <a href="https://www.rand.org/pubs/research_reports/RRA4404-2.html">RAND's 2026 survey</a>. The nurse's hours and both jobs' weeks are examples.</li>
+          <li>The summer job is made up. Change it to yours.</li>
+        </ul>
+        <p>Everything is before taxes and leaves out benefits. Hourly jobs get time and a half after 40 hours, which is the <a href="https://www.dol.gov/agencies/whd/overtime">federal rule</a> for workers who qualify. What you type stays in your browser.</p>
+      </div></div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">Compounding</p>
+      <nav aria-label="Footer">
+        <ul class="site-footer__nav">
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="feed.xml">RSS feed</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__note">Written by Liam Rodgers in Charleston, South Carolina.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calculator.js?v=20261227"></script>
+  <script src="assets/js/main.js?v=20261227"></script>
+  <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

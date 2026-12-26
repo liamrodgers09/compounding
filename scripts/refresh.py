@@ -9,9 +9,11 @@ p=R/'assets/js/posts.js'
 posts=json.loads(p.read_text().split('var POSTS = ',1)[1].strip().removesuffix(';'))
 for post in posts:
  s=(R/post['url']).read_text(); body=s.split('<div class="post__body">',1)[1].split('<footer class="post__footer">')[0].split('<aside class="revision-note"',1)[0]
+ body=re.sub(r'<aside class="pullquote".*?</aside>|<div class="mini-calc".*?</div>','',body,flags=re.S)
  words=html.unescape(re.sub('<[^>]+>',' ',body)).split()
  post['readingMinutes']=max(1,math.ceil(len(words)/220))
 p.write_text('// Published entries. Run python3 scripts/refresh.py after editing.\nvar POSTS = '+json.dumps(posts,indent=2,ensure_ascii=False)+';\n')
+live=sorted((x for x in posts if not x.get('draft')),key=lambda x:x['date'],reverse=True)
 for post in posts:
  page=R/post['url'];s=page.read_text()
  title=html.escape(post['title'], quote=True)
@@ -29,6 +31,9 @@ for post in posts:
   note=f'<aside class="revision-note" aria-label="Revision note"><p><strong>Updated <time datetime="{post["updated"]}">{label}</time></strong></p><p>{html.escape(post["revision"])}</p></aside>'
   s=s.replace('<footer class="post__footer">',note+'\n\n      <footer class="post__footer">')
   s=s.replace('</head>',f'<meta property="article:modified_time" content="{post["updated"]}" />\n</head>')
+ # Entry number, oldest post is No. 1. Drafts have none yet.
+ s=re.sub(r'<span class="post__no">.*?</span>','',s)
+ if post in live: s=s.replace('<p class="post__byline">',f'<p class="post__byline"><span class="post__no">No. {len(live)-live.index(post)}</span>',1)
  related=next((x for x in posts if x['topic']==post['topic'] and x['url']!=post['url'] and not x.get('draft')),None)
  s=re.sub(r'<div class="read-next">.*?</div>\s*','',s,flags=re.S)
  if related:

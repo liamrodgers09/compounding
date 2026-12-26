@@ -1,0 +1,28 @@
+college,type,price 0-30k,students 0-30k,price 30-48k,students 30-48k,price 48-75k,students 48-75k,price 75-110k,students 75-110k,price 110k+,students 110k+
+University of South Carolina Aiken,public,7618.0,139.0,10107.0,73.0,12688.0,54.0,16097.0,58.0,16708.0,68.0
+Coastal Carolina University,public,9222.0,152.0,9749.0,106.0,13209.0,102.0,17527.0,107.0,18612.0,156.0
+Francis Marion University,public,10670.0,186.0,12892.0,122.0,15205.0,63.0,17514.0,45.0,17623.0,70.0
+University of South Carolina-Upstate,public,11021.0,180.0,12164.0,125.0,13876.0,98.0,17711.0,55.0,20030.0,71.0
+University of South Carolina Beaufort,public,11858.0,104.0,12806.0,60.0,15774.0,56.0,18369.0,39.0,19971.0,78.0
+Lander University,public,11868.0,183.0,11130.0,110.0,14297.0,108.0,16757.0,95.0,17836.0,198.0
+Citadel Military College of South Carolina,public,12055.0,25.0,15292.0,24.0,18467.0,35.0,23921.0,43.0,24725.0,87.0
+College of Charleston,public,13017.0,132.0,13418.0,89.0,18049.0,95.0,23178.0,99.0,24730.0,226.0
+Winthrop University,public,13361.0,139.0,13395.0,98.0,16762.0,67.0,19267.0,72.0,20653.0,109.0
+Bob Jones University,private,14037.0,60.0,15494.0,38.0,16625.0,82.0,20194.0,54.0,23916.0,34.0
+Clemson University,public,14212.0,168.0,14857.0,146.0,19988.0,185.0,24020.0,186.0,27348.0,463.0
+University of South Carolina-Columbia,public,14421.0,511.0,17602.0,375.0,22744.0,436.0,26936.0,447.0,29493.0,1506.0
+Wofford College,private,14804.0,31.0,22105.0,19.0,22432.0,29.0,28109.0,42.0,34845.0,136.0
+Southern Wesleyan University,private,15936.0,26.0,17234.0,23.0,20474.0,36.0,19436.0,25.0,24758.0,34.0
+Furman University,private,16190.0,28.0,16294.0,22.0,24978.0,36.0,29927.0,59.0,37271.0,120.0
+Converse University,private,16427.0,39.0,17984.0,29.0,18624.0,23.0,20988.0,27.0,23303.0,47.0
+Coker University,private,16478.0,27.0,16411.0,22.0,16242.0,20.0,19634.0,22.0,19982.0,41.0
+Benedict College,private,16807.0,181.0,17415.0,86.0,19763.0,36.0,19885.0,17.0,24076.0,16.0
+South Carolina State University,public,17089.0,286.0,17509.0,144.0,19611.0,80.0,24555.0,31.0,25130.0,21.0
+Columbia International University,private,17430.0,20.0,21740.0,16.0,15633.0,25.0,24406.0,29.0,27598.0,26.0
+Anderson University,private,17528.0,53.0,17693.0,44.0,28002.0,67.0,25171.0,85.0,35665.0,173.0
+Presbyterian College,private,17786.0,35.0,15964.0,31.0,20293.0,32.0,21742.0,32.0,26955.0,42.0
+Newberry College,private,18692.0,104.0,18786.0,66.0,22439.0,58.0,18277.0,45.0,23338.0,83.0
+North Greenville University,private,18890.0,72.0,18746.0,42.0,18576.0,68.0,21681.0,73.0,23740.0,84.0
+Claflin University,private,19663.0,208.0,21021.0,95.0,25768.0,48.0,25952.0,18.0,26086.0,9.0
+Charleston Southern University,private,19840.0,118.0,19236.0,78.0,22405.0,86.0,23957.0,83.0,23804.0,139.0
+Columbia College,private,23126.0,66.0,20687.0,30.0,22849.0,18.0,26163.0,26.0,27106.0,21.0

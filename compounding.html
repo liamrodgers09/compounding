@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compounding Calculator · Compounding</title>
+  <meta name="description" content="Compare starting to invest now with starting years later, and see what it takes to catch up." />
+  <meta name="theme-color" content="#e9f0e4" />
+  <link rel="icon" href="favicons/favicon.ico" sizes="any" />
+  <link rel="icon" href="favicons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="favicons/apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://compoundingwithliam.com/compounding.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Compounding" />
+  <meta property="og:url" content="https://compoundingwithliam.com/compounding.html" />
+  <meta property="og:title" content="What does starting early buy you?" />
+  <meta property="og:description" content="Compare starting to invest now with starting years later, and see what it takes to catch up." />
+  <meta name="twitter:title" content="What does starting early buy you?" />
+  <meta name="twitter:description" content="Compare starting to invest now with starting years later, and see what it takes to catch up." />
+
+  <meta property="og:image" content="https://compoundingwithliam.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://compoundingwithliam.com/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
+<link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="feed.xml" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Compounding, home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 26 C12 25, 19 20, 28 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="28" cy="7" r="3" fill="var(--accent)" />
+        </svg>
+        <span class="brand__word">Compounding</span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="tools.html" class="is-active">Tools</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Compounding calculator</p>
+        <h1 class="page-head__title">What does starting early buy you?</h1>
+        <p class="page-head__lead">Two people put away the same amount every month. One starts now and one waits. Move the numbers and watch the gap.</p>
+      </div>
+    </section>
+
+    <section class="section calc">
+      <noscript><div class="container"><p>This calculator needs JavaScript.</p></div></noscript>
+      <div class="container calc__grid" id="race-app" hidden>
+        <form class="calc__inputs" id="race-form" autocomplete="off">
+          <p class="calc__bar" aria-hidden="true"><b id="race-bar"></b> now, <b id="race-bar2"></b> if you wait</p>
+          <div id="race-fields"></div>
+          <label class="calc__check"><input type="checkbox" id="race-real" /> Show it in today's dollars, with 3% inflation</label>
+        </form>
+        <div class="calc__results">
+          <p class="calc__label" id="race-label"></p>
+          <p class="calc__big calc__big--money" id="race-big"></p>
+          <p class="calc__sub" id="race-sub"></p>
+          <div class="calc__tile">
+            <svg class="race" id="race-chart" viewBox="0 0 520 260" role="img"></svg>
+            <ul class="key"><li><i style="background:var(--gain)"></i><span id="race-k1"></span></li><li><i style="background:var(--accent)"></i><span id="race-k2"></span></li></ul>
+          </div>
+          <div class="calc__tile"><h2>What waiting costs</h2><p class="calc__mid" id="race-gap"></p><p id="race-catch"></p></div>
+          <div class="calc__tile"><h2>Where your money came from</h2><div class="split" id="race-split" aria-hidden="true"></div><p id="race-from"></p></div>
+        </div>
+      </div>
+      <p class="sr-only" id="race-live" role="status" aria-live="polite"></p>
+    </section>
+    <section class="section"><div class="container"><div class="prose calc-notes">
+      <h2>What this leaves out</h2>
+      <p>Both people begin with the same savings. The one who waits keeps theirs in cash until they start.</p>
+      <p>The return is a number you choose, not a forecast. The math uses the same return every month, and real markets do not work that way. A bad stretch near the end can hurt far more than one at the start.</p>
+      <p>It ignores taxes and fees, and assumes you never stop or sell. My post on <a href="posts/what-trading-and-investing-have-taught-me.html">trading and investing</a> covers why that last part is harder than it sounds.</p>
+    </div></div></section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">Compounding</p>
+      <nav aria-label="Footer">
+        <ul class="site-footer__nav">
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="feed.xml">RSS feed</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__note">Written by Liam Rodgers in Charleston, South Carolina.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/calculator.js?v=20261227"></script>
+  <script src="assets/js/compounding.js?v=20261227"></script>
+  <script src="assets/js/main.js?v=20261227"></script>
+  <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>How the Market Reacted to Pfizer’s Acquisitions · Compounding</title>
   <meta name="description" content="An event study of eleven Pfizer acquisitions. Payment types showed different returns, but the small sample leaves uncertainty." />
-  <meta name="theme-color" content="#15243b" />
+  <meta name="theme-color" content="#e9f0e4" />
   <link rel="icon" href="../favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="../favicons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="16x16" href="../favicons/favicon-16.png" />
@@ -29,8 +29,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=20260905" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227" />
 <link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="../feed.xml" />
 <meta property="article:modified_time" content="2026-09-05" />
 </head>
@@ -58,6 +58,7 @@
         <ul class="site-nav__list">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../journal.html" class="is-active" aria-current="page">Journal</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -71,16 +72,17 @@
       <header class="post__header">
         <a class="post__back" href="../journal.html">Journal</a>
         <h1 class="post__title">How the Market Reacted to Pfizer’s Acquisitions</h1>
-        <p class="post__byline">
+        <p class="post__byline"><span class="post__no">No. 11</span>
           <time datetime="2026-07-07">July 7, 2026</time> &middot; Liam Rodgers
         </p>
       </header>
-        <p class="post__reading section__note">Research · About 5 min read</p>
+        <p class="post__reading section__note">Research · About 6 min read</p>
 
       <div class="post__body">
         <p>Pfizer is over 170 years old and it barely discovers its own drugs anymore. It buys them. Warner-Lambert, Pharmacia, Wyeth, King Pharmaceuticals, Hospira, Medivation, Array, Arena, Biohaven, Global Blood Therapeutics, Seagen, and in 2025, Metsera. That is not a research pipeline, it is a shopping list.</p>
 
         <p>There is a reason for all the shopping. Between 2026 and 2028 Pfizer loses patent protection on Eliquis, Ibrance, Xtandi, and Prevnar, which the company itself pegs at roughly 17 to 18 billion dollars of annual revenue walking out the door. The COVID money that funded the last few years is already gone, Comirnaty and Paxlovid fell from 56.7 billion dollars in 2022 to about 6.7 billion in 2025. And Pfizer's own labs swung at the obesity market twice and missed both times, which is this whole story in a single example. Instead of building a weight-loss franchise, Pfizer went out and bought one, paying around 10 billion dollars for Metsera in late 2025 after fighting Novo Nordisk through a bidding war to win it. When your own labs cannot replace what the patent cliff is about to take, you buy someone whose labs already did.</p>
+        <aside class="pullquote" aria-hidden="true">That is not a research pipeline, it is a shopping list.</aside>
 
         <p>So the strategy is not a mystery. The question I actually care about is whether it works. Not whether the drugs are good, whether the deals create value for the people who own the stock. So I tested it.</p>
 
@@ -97,8 +99,9 @@
         <h2>What the split said</h2>
 
         <figure class="post__figure">
-          <img class="post__image" src="../images/pfizer_car_chart.png" width="1820" height="1066" alt="Bar chart of Pfizer's three-day cumulative abnormal return around each acquisition announcement, cash bolt-ons in teal and stock-funded mega-mergers in red." />
-          <figcaption class="post__caption">Three-day cumulative abnormal return around each announcement, market model versus the S&amp;P 500. Teal is all-cash, red is stock-funded.</figcaption>
+          <ul class="deal-bars" aria-label="Three-day cumulative abnormal return for each Pfizer deal"><li class="is-stock"><span>Warner-Lambert <small>2000</small></span><i style="--from:60.0%;--w:26.8%"></i><b>+5.36%</b></li><li class="is-stock"><span>Pharmacia <small>2002</small></span><i style="--from:4.3%;--w:55.6%"></i><b>−11.13%</b></li><li class="is-stock"><span>Wyeth <small>2009</small></span><i style="--from:12.1%;--w:47.9%"></i><b>−9.57%</b></li><li class="is-cash"><span>King Pharmaceuticals <small>2010</small></span><i style="--from:60.0%;--w:2.8%"></i><b>+0.57%</b></li><li class="is-cash"><span>Hospira <small>2015</small></span><i style="--from:60.0%;--w:20.8%"></i><b>+4.15%</b></li><li class="is-cash"><span>Medivation <small>2016</small></span><i style="--from:58.4%;--w:1.6%"></i><b>−0.32%</b></li><li class="is-cash"><span>Array BioPharma <small>2019</small></span><i style="--from:60.0%;--w:2.1%"></i><b>+0.42%</b></li><li class="is-cash"><span>Arena Pharmaceuticals <small>2021</small></span><i style="--from:60.0%;--w:32.4%"></i><b>+6.47%</b></li><li class="is-cash"><span>Biohaven <small>2022</small></span><i style="--from:60.0%;--w:6.0%"></i><b>+1.20%</b></li><li class="is-cash"><span>Global Blood Ther. <small>2022</small></span><i style="--from:58.6%;--w:1.4%"></i><b>−0.28%</b></li><li class="is-cash"><span>Seagen <small>2023</small></span><i style="--from:60.0%;--w:5.6%"></i><b>+1.12%</b></li></ul>
+          <ul class="key"><li><i style="background:var(--gain)"></i>Paid in cash</li><li><i style="background:var(--navy)"></i>Paid with stock, or cash and stock</li></ul>
+          <figcaption class="post__caption">Three-day cumulative abnormal return around each announcement, market model versus the S&amp;P 500. Bars left of the line mean the stock fell short of the model.</figcaption>
         </figure>
 
         <p>Sort the deals by how Pfizer paid, and the flat average breaks into two very different stories.</p>
@@ -144,7 +147,7 @@
       <aside class="revision-note" aria-label="Revision note"><p><strong>Updated <time datetime="2026-09-05">September 5, 2026</time></strong></p><p>Clarified what abnormal returns measure, the limits of the small sample, and how Wyeth’s mixed financing is grouped. Added a note about the unavailable original code and price data. The reported deal returns are unchanged.</p></aside>
 
       <footer class="post__footer">
-        <div class="read-next"><p class="eyebrow">Read next</p><a href="cash-vs-stock-45-deals.html">Cash vs. Stock: What I Found in 45 Acquisitions</a></div>
+        <div class="read-next"><p class="eyebrow">Read next</p><a href="clemson-or-usc.html">Clemson or USC: What Families Actually Pay</a></div>
         <a class="button button--ghost" href="../journal.html">Back to the journal</a>
       </footer>
     </article>
@@ -157,6 +160,7 @@
         <ul class="site-footer__nav">
           <li><a href="../journal.html">Journal</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li><a href="../feed.xml">RSS feed</a></li>
@@ -166,7 +170,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=20260905"></script>
+  <script src="../assets/js/main.js?v=20261227"></script>
   <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

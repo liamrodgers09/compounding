@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Compounding · A finance learning journal by Liam Rodgers</title>
   <meta name="description" content="Liam Rodgers’s journal about learning finance, acquisition research, trading, and mock financial planning. Written in Charleston, South Carolina." />
-  <meta name="theme-color" content="#15243b" />
+  <meta name="theme-color" content="#e9f0e4" />
   <link rel="icon" href="favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="favicons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16.png" />
@@ -29,8 +29,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20260905" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
 <link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="feed.xml" />
 </head>
 <body>
@@ -57,6 +57,7 @@
         <ul class="site-nav__list">
           <li><a href="index.html" class="is-active" aria-current="page">Home</a></li>
           <li><a href="journal.html">Journal</a></li>
+          <li><a href="tools.html">Tools</a></li>
           <li><a href="reading-list.html">Reading List</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -68,6 +69,7 @@
   <main id="main">
     <section class="hero">
       <div class="container hero__inner">
+        <div class="hero__text">
         <p class="eyebrow">A learning journal</p>
         <h1 class="hero__title">Compounding</h1>
         <p class="card__meta">by Liam Rodgers</p>
@@ -77,12 +79,24 @@
           <a class="button" href="#selected-work">Explore my work</a>
           <a class="button button--ghost" href="about.html">About me</a>
         </div>
+        </div>
+        <!-- Drawn by main.js from posts.js: one dot per published post -->
+        <figure class="growth" id="growth-curve"></figure>
       </div>
 
-      <svg class="hero__curve" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
-        <path d="M6 132 C70 128, 120 96, 194 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-        <circle cx="194" cy="14" r="5" fill="currentColor" />
-      </svg>
+      
+    </section>
+
+    <section class="section spotlight" aria-labelledby="spotlight-title">
+      <div class="container spotlight__inner">
+        <a class="spotlight__media" href="posts/i-built-a-study-site.html" tabindex="-1" aria-hidden="true"><img src="images/charleston-tides.webp" width="1090" height="625" alt="" /></a>
+        <div class="spotlight__text">
+          <p class="eyebrow">Newest story</p>
+          <h2 class="spotlight__title" id="spotlight-title"><a href="posts/i-built-a-study-site.html">I built a study site. My school wanted a fishing game.</a></h2>
+          <p>Charleston Tides runs on real Charleston geography, with its own clock, tides and weather. I never really launched it. People saw me playtesting and started asking for the site name.</p>
+          <a class="card__cta" href="posts/i-built-a-study-site.html">Read the story &#8594;</a>
+        </div>
+      </div>
     </section>
 
     <section class="section selected-section" id="selected-work" aria-labelledby="selected-title">
@@ -91,19 +105,29 @@
         <div class="featured-grid">
           <article class="featured"><a href="posts/cash-vs-stock-45-deals.html">
             <p class="eyebrow">01 / Research</p><h3>Testing a pattern across 45 acquisitions</h3>
-            <div class="featured__note"><span>Inside the sample</span><p>45 candidate events.<br>37 observations in the tightest window.</p></div>
+            <div class="figure-panel"><p class="figure-panel__big">4.5 points</p><p class="figure-panel__cap">Cash vs. stock gap over three days</p><div class="hbars" aria-hidden="true"><span class="hbars__row"><b>Cash</b><i class="pos" style="--w:20.5%"></i><em>+0.77%</em></span><span class="hbars__row"><b>Stock</b><i class="neg" style="--w:100%"></i><em>&minus;3.75%</em></span></div></div>
             <p>A cash-versus-stock comparison, and the classification error that made me check the data.</p><span class="card__cta">Read the study &#8594;</span>
           </a></article>
           <article class="featured"><a href="posts/an-autopsy-of-a-losing-book.html">
             <p class="eyebrow">02 / Trading journal</p><h3>Looking closely at a losing account</h3>
-            <img src="images/gold-trading-analysis.png" width="1950" height="1200" alt="Dashboard of thirteen simulated gold trades" />
+            <div class="figure-panel"><p class="figure-panel__big">&minus;$500</p><p class="figure-panel__cap">Rough simulated result, 13 trades</p><div class="hbars" aria-hidden="true"><span class="hbars__row"><b>6 longs</b><i class="neg" style="--w:100%"></i><em>&minus;$1,275</em></span><span class="hbars__row"><b>7 shorts</b><i class="pos" style="--w:60.8%"></i><em>+$775</em></span></div></div>
             <p>Thirteen simulated gold trades. A useful breakdown, with limits on what it can tell me.</p><span class="card__cta">Read the reflection &#8594;</span>
           </a></article>
           <article class="featured"><a href="posts/first-mock-financial-plan.html">
             <p class="eyebrow">03 / Field notes</p><h3>Building my first mock financial plan</h3>
-            <div class="featured__note"><span>From the planning desk</span><p>A budget can work on paper and still be hard to live with.</p></div>
+            <div class="figure-panel"><p class="figure-panel__cap figure-panel__cap--top">What had to come first</p><ul class="figure-panel__list"><li>Retirement</li><li>Diversifying</li><li>College</li><li>Getting out of debt</li><li class="is-later">Then the trips</li></ul></div>
             <p>Working through debt, family goals, and unfamiliar software during my shadowing experience.</p><span class="card__cta">Read the field note &#8594;</span>
           </a></article>
+        </div>
+      </div>
+    </section>
+    <section class="section tool-band" aria-labelledby="tool-title">
+      <div class="container">
+        <div class="section__head"><h2 class="section__title" id="tool-title">Try it yourself</h2><a class="section__more" href="tools.html">All tools</a></div>
+        <div class="tool-pair">
+          <a href="compounding.html"><h3>What does starting early buy you?</h3><p>The same monthly amount, started now or years later.</p></a>
+          <a href="calculator.html"><h3>What is that salary really paying you?</h3><p>A $180,000 banking job at 80 hours a week is about $45 an hour.</p></a>
+          <a href="scoreboard.html"><h3>Can I beat the boring portfolio?</h3><p>My paper-money picks against the S&amp;P 500.</p></a>
         </div>
       </div>
     </section>
@@ -114,8 +138,8 @@
           <a class="section__more" href="journal.html">All posts</a>
         </div>
 
-        <div class="card-list" id="recent-posts">
-          <noscript><ul class="plainlist"><li><a href="posts/i-built-a-study-site.html">I Built a Study Site. My School Wanted a Fishing Game.</a></li><li><a href="posts/cash-vs-stock-45-deals.html">Cash vs. Stock: What I Found in 45 Acquisitions</a></li><li><a href="posts/i-built-a-tool-to-grade-memecoins.html">A Month Testing My Memecoin Screener</a></li></ul></noscript>
+        <div class="post-rows" id="recent-posts">
+          <noscript><ul class="plainlist"><li><a href="posts/clemson-or-usc.html">Clemson or USC: What Families Actually Pay</a></li><li><a href="posts/i-built-a-study-site.html">I Built a Study Site. My School Wanted a Fishing Game.</a></li><li><a href="posts/cash-vs-stock-45-deals.html">Cash vs. Stock: What I Found in 45 Acquisitions</a></li></ul></noscript>
         </div>
       </div>
     </section>
@@ -128,6 +152,7 @@
         <ul class="site-footer__nav">
           <li><a href="journal.html">Journal</a></li>
           <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="tools.html">Tools</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="feed.xml">RSS feed</a></li>
@@ -137,8 +162,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/posts.js?v=20260905"></script>
-  <script src="assets/js/main.js?v=20260905"></script>
+  <script src="assets/js/posts.js?v=20261227"></script>
+  <script src="assets/js/main.js?v=20261227"></script>
   <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

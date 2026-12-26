@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Looking Back at My Losing Gold Trades · Compounding</title>
   <meta name="description" content="Thirteen simulated gold trades, a losing account, and the limits of what a directional breakdown can explain." />
-  <meta name="theme-color" content="#15243b" />
+  <meta name="theme-color" content="#e9f0e4" />
   <link rel="icon" href="../favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="../favicons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="16x16" href="../favicons/favicon-16.png" />
@@ -29,8 +29,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=20260905" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227" />
 <link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="../feed.xml" />
 <meta property="article:modified_time" content="2026-09-05" />
 </head>
@@ -58,6 +58,7 @@
         <ul class="site-nav__list">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../journal.html" class="is-active" aria-current="page">Journal</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -71,7 +72,7 @@
       <header class="post__header">
         <a class="post__back" href="../journal.html">Journal</a>
         <h1 class="post__title">Looking Back at My Losing Gold Trades</h1>
-        <p class="post__byline">
+        <p class="post__byline"><span class="post__no">No. 7</span>
           <time datetime="2026-06-22">June 22, 2026</time> &middot; Liam Rodgers
         </p>
       </header>
@@ -86,8 +87,13 @@
         <h2>Where the losses were</h2>
         <p>All six long positions lost money, for a combined loss of roughly $1,275. The seven shorts had a 57% win rate and gained about $775. Splitting the results by direction showed something the net loss alone could not: the long trades accounted for the losses, while the shorts offset part of them.</p>
 <figure class="post__figure">
-          <img class="post__image" src="../images/gold-trading-analysis.png" width="1950" height="1200" alt="Dashboard of my gold trading performance: equity curve, profit and loss per trade, long versus short results, and average win versus average loss" />
-          <figcaption class="post__caption">My gold trades, reconstructed and analyzed in Python. The long versus short panel shows where the losses occurred in this sample.</figcaption>
+          <div class="chart-grid">
+            <img class="post__image" src="../images/gold-running-total.png" width="1363" height="967" loading="lazy" alt="Running total of 13 gold trades. It peaks near $770 after trade 7 and ends near minus $500." />
+            <img class="post__image" src="../images/gold-each-trade.png" width="1363" height="967" loading="lazy" alt="Profit or loss on each gold trade. Trade 7 made about $750 and trade 13 lost about $640." />
+            <img class="post__image" src="../images/gold-longs-shorts.png" width="1363" height="967" loading="lazy" alt="Six longs lost about $1,275 combined and seven shorts made about $775." />
+            <img class="post__image" src="../images/gold-average-win-loss.png" width="1363" height="967" loading="lazy" alt="The average win was about $230 and the average loss about $160." />
+          </div>
+          <figcaption class="post__caption">My gold trades, reconstructed and analyzed in Python. Redrawn from the original chart. The long versus short panel shows where the losses occurred in this sample.</figcaption>
         </figure>
         <h2>What thirteen trades cannot tell me</h2>
         <p>It is tempting to turn that split into a rule: I should stop going long gold. But six trades cannot establish that I have a persistent directional weakness. The outcome could reflect the market conditions, entry timing, sizing, chance, or a combination. I have not separated those explanations.</p>
@@ -113,6 +119,7 @@
         <ul class="site-footer__nav">
           <li><a href="../journal.html">Journal</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li><a href="../feed.xml">RSS feed</a></li>
@@ -122,7 +129,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=20260905"></script>
+  <script src="../assets/js/main.js?v=20261227"></script>
   <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

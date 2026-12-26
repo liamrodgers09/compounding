@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Journal · Compounding</title>
   <meta name="description" content="Every post, newest first. Each one is something I actually did or thought about while learning finance, not general advice." />
-  <meta name="theme-color" content="#15243b" />
+  <meta name="theme-color" content="#e9f0e4" />
   <link rel="icon" href="favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="favicons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16.png" />
@@ -29,8 +29,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20260905" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227" />
 <link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="feed.xml" />
 </head>
 <body>
@@ -57,6 +57,7 @@
         <ul class="site-nav__list">
           <li><a href="index.html">Home</a></li>
           <li><a href="journal.html" class="is-active" aria-current="page">Journal</a></li>
+          <li><a href="tools.html">Tools</a></li>
           <li><a href="reading-list.html">Reading List</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -79,8 +80,8 @@
       <div class="container">
         <div id="topic-filters" class="topic-filters" role="group" aria-label="Filter posts by topic"></div>
         <p id="post-count" class="section__note" role="status" aria-live="polite"></p>
-        <div class="card-list card-list--stack" id="all-posts">
-          <noscript><ul class="plainlist"><li><a href="posts/i-built-a-study-site.html">I Built a Study Site. My School Wanted a Fishing Game.</a></li><li><a href="posts/cash-vs-stock-45-deals.html">Cash vs. Stock: What I Found in 45 Acquisitions</a></li><li><a href="posts/i-built-a-tool-to-grade-memecoins.html">A Month Testing My Memecoin Screener</a></li><li><a href="posts/pe-managing-partner-bet-on-one-sector.html">Why One PE Investor Sticks to Aerospace and Defense</a></li><li><a href="posts/pfizer-buys-its-growth.html">How the Market Reacted to Pfizer’s Acquisitions</a></li><li><a href="posts/doing-the-math-on-the-100-hour-week.html">Doing the Math on the 100-Hour Week</a></li><li><a href="posts/how-id-run-my-own-firm.html">How I&#x27;d Run My Own Firm</a></li><li><a href="posts/the-rule-doesnt-care-what-you-want.html">Backtesting a Moving-Average Rule on Crude Oil</a></li><li><a href="posts/an-autopsy-of-a-losing-book.html">Looking Back at My Losing Gold Trades</a></li><li><a href="posts/turning-eggs-in-one-basket-into-math.html">Putting Diversification Into Numbers</a></li><li><a href="posts/what-trading-and-investing-have-taught-me.html">What trading and investing have each taught me</a></li><li><a href="posts/the-career-i-almost-wrote-off.html">The career I almost wrote off</a></li><li><a href="posts/what-cold-outreach-taught-me.html">What cold outreach actually taught me</a></li><li><a href="posts/what-a-bad-trade-taught-me.html">The trade I managed well and still lost</a></li><li><a href="posts/first-mock-financial-plan.html">My First Mock Financial Plan</a></li></ul></noscript>
+        <div class="post-rows" id="all-posts">
+          <noscript><ul class="plainlist"><li><a href="posts/clemson-or-usc.html">Clemson or USC: What Families Actually Pay</a></li><li><a href="posts/i-built-a-study-site.html">I Built a Study Site. My School Wanted a Fishing Game.</a></li><li><a href="posts/cash-vs-stock-45-deals.html">Cash vs. Stock: What I Found in 45 Acquisitions</a></li><li><a href="posts/i-built-a-tool-to-grade-memecoins.html">A Month Testing My Memecoin Screener</a></li><li><a href="posts/pe-managing-partner-bet-on-one-sector.html">Why One PE Investor Sticks to Aerospace and Defense</a></li><li><a href="posts/pfizer-buys-its-growth.html">How the Market Reacted to Pfizer’s Acquisitions</a></li><li><a href="posts/doing-the-math-on-the-100-hour-week.html">Doing the Math on the 100-Hour Week</a></li><li><a href="posts/how-id-run-my-own-firm.html">How I&#x27;d Run My Own Firm</a></li><li><a href="posts/the-rule-doesnt-care-what-you-want.html">Backtesting a Moving-Average Rule on Crude Oil</a></li><li><a href="posts/an-autopsy-of-a-losing-book.html">Looking Back at My Losing Gold Trades</a></li><li><a href="posts/turning-eggs-in-one-basket-into-math.html">Putting Diversification Into Numbers</a></li><li><a href="posts/what-trading-and-investing-have-taught-me.html">What trading and investing have each taught me</a></li><li><a href="posts/the-career-i-almost-wrote-off.html">The career I almost wrote off</a></li><li><a href="posts/what-cold-outreach-taught-me.html">What cold outreach actually taught me</a></li><li><a href="posts/what-a-bad-trade-taught-me.html">The trade I managed well and still lost</a></li><li><a href="posts/first-mock-financial-plan.html">My First Mock Financial Plan</a></li></ul></noscript>
         </div>
       </div>
     </section>
@@ -93,6 +94,7 @@
         <ul class="site-footer__nav">
           <li><a href="journal.html">Journal</a></li>
           <li><a href="reading-list.html">Reading List</a></li>
+          <li><a href="tools.html">Tools</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="feed.xml">RSS feed</a></li>
@@ -102,8 +104,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/posts.js?v=20260905"></script>
-  <script src="assets/js/main.js?v=20260905"></script>
+  <script src="assets/js/posts.js?v=20261227"></script>
+  <script src="assets/js/main.js?v=20261227"></script>
   <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

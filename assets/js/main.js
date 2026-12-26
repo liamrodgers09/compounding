@@ -122,40 +122,103 @@
     });
   }
 
-  function cardHtml(post) {
-    var tag = post.draft ? '<span class="tag">Draft</span>' : "";
+  // Entry number: the oldest post is No. 1. refresh.py writes the same number into each post
+  function entryNumber(post) { return POSTS.filter(function (p) { return !p.draft; }).length - sortedPosts().indexOf(post); }
+
+  /* Small bar chart for the journal list. Every value is printed in the post
+     it belongs to; set "spark" on an entry in posts.js to add one. */
+  function sparkHtml(spark) {
+    if (!spark) return "";
+    var v = spark.values;
+    var hi = Math.max(0, Math.max.apply(null, v));
+    var lo = Math.min(0, Math.min.apply(null, v));
+    var span = hi - lo || 1;
+    var slot = 96 / v.length;
+    var zero = 2 + (36 * hi) / span;
+    var bars = v.map(function (n, i) {
+      var height = Math.max(1, (36 * Math.abs(n)) / span);
+      var tone = spark.tone || (n < 0 ? "loss" : "gain");
+      return (
+        '<rect class="spark--' + tone + '" x="' + (i * slot + slot * 0.14).toFixed(1) +
+        '" y="' + (n < 0 ? zero : zero - height).toFixed(1) +
+        '" width="' + (slot * 0.72).toFixed(1) + '" height="' + height.toFixed(1) + '"/>'
+      );
+    }).join("");
     return (
-      '<article class="card">' +
-      '<a class="card__link" href="' + escapeHtml(post.url) + '">' +
-      '<p class="card__meta">' +
-      '<time datetime="' + escapeHtml(post.date) + '">' +
-      escapeHtml(formatDate(post.date)) +
-      "</time>" + tag +
-      (post.topic ? "<span>" + escapeHtml(post.topic) + "</span>" : "") +
-      (post.readingMinutes ? "<span>" + post.readingMinutes + " min read</span>" : "") +
-      "</p>" +
-      '<h3 class="card__title">' + escapeHtml(post.title) + "</h3>" +
-      '<p class="card__excerpt">' + escapeHtml(post.excerpt) + "</p>" +
-      '<span class="card__cta">Read the post' +
-      '<span class="card__arrow" aria-hidden="true">&#8594;</span></span>' +
+      '<svg viewBox="0 0 96 40" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">' + bars +
+      '<line x1="0" x2="96" y1="' + zero.toFixed(1) + '" y2="' + zero.toFixed(1) + '"/></svg>' +
+      "<span>" + escapeHtml(spark.label) + "</span>"
+    );
+  }
+
+  function rowHtml(post) {
+    return (
+      '<article class="post-row"><a href="' + escapeHtml(post.url) + '">' +
+      '<p class="post-row__date"><b>No. ' + entryNumber(post) + '</b><time datetime="' + escapeHtml(post.date) + '">' +
+      escapeHtml(formatDate(post.date)) + "</time><span>" + escapeHtml(post.topic || "") +
+      (post.readingMinutes ? ", " + post.readingMinutes + " min" : "") + "</span></p>" +
+      '<div class="post-row__main"><h3>' + escapeHtml(post.title) + "</h3><p>" +
+      escapeHtml(post.excerpt) + "</p></div>" +
+      '<div class="post-row__spark">' + sparkHtml(post.spark) + "</div>" +
       "</a></article>"
     );
   }
 
-  function render(targetId, limit) {
-    var el = document.getElementById(targetId);
-    if (!el || typeof POSTS === "undefined") {
-      return;
-    }
-    var list = sortedPosts();
-    if (limit) {
-      list = list.slice(0, limit);
-    }
-    el.innerHTML = list.map(cardHtml).join("");
+  // Home page: three most recent, minus the story already in the spotlight
+  var recent = document.getElementById("recent-posts");
+  if (recent && typeof POSTS !== "undefined") {
+    var spotlight = document.querySelector(".spotlight__title a");
+    var shown = spotlight ? spotlight.getAttribute("href") : "";
+    recent.innerHTML = sortedPosts()
+      .filter(function (post) { return post.url !== shown; })
+      .slice(0, 3).map(rowHtml).join("");
   }
 
-  render("recent-posts", 3); // home page, three most recent
-  render("all-posts", 0);    // journal page, everything
+  /* ---------- Home hero: one dot per post along a growth curve --------- */
+  var growth = document.getElementById("growth-curve");
+  if (growth && typeof POSTS !== "undefined") {
+    var ordered = sortedPosts().reverse();
+    var total = ordered.length;
+    // The posts fill the first 80% of the curve; the dashed part is what is next
+    var point = function (t) {
+      return [14 + 392 * t, 286 - 262 * (Math.exp(2.6 * t) - 1) / (Math.exp(2.6) - 1)];
+    };
+    var trace = function (from, to) {
+      var d = "";
+      for (var i = 0; i <= 60; i++) {
+        var q = point(from + ((to - from) * i) / 60);
+        d += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+      }
+      return d;
+    };
+    growth.innerHTML =
+      '<svg viewBox="0 0 420 300" role="group" aria-label="Every post so far, oldest to newest">' +
+      '<path class="growth__base" d="M14 286H406"/>' +
+      '<path class="growth__area" d="' + trace(0, 0.8) + "L" + point(0.8)[0] + ' 286L14 286Z"/>' +
+      '<path class="growth__line" d="' + trace(0, 0.8) + '"/>' +
+      '<path class="growth__next" d="' + trace(0.8, 1) + '"/>' +
+      ordered.map(function (post, i) {
+        var q = point(total > 1 ? 0.03 + (0.77 * i) / (total - 1) : 0.8);
+        var last = i === total - 1;
+        return (
+          '<a href="' + escapeHtml(post.url) + '" data-title="' + escapeHtml(post.title) + '" aria-label="' + escapeHtml(post.title) + '">' +
+          '<circle class="growth__hit" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="11"/>' +
+          '<circle class="growth__dot' + (last ? " is-last" : "") + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (last ? 7 : 4.5) + '"/></a>'
+        );
+      }).join("") +
+      "</svg><figcaption></figcaption>";
+    var caption = growth.querySelector("figcaption");
+    var idle = total + " posts so far. Each dot is one of them.";
+    caption.textContent = idle;
+    growth.querySelectorAll("a").forEach(function (dot) {
+      var name = function () { caption.textContent = dot.getAttribute("data-title"); };
+      var reset = function () { caption.textContent = idle; };
+      dot.addEventListener("mouseenter", name);
+      dot.addEventListener("focus", name);
+      dot.addEventListener("mouseleave", reset);
+      dot.addEventListener("blur", reset);
+    });
+  }
 
   var filters = document.getElementById("topic-filters");
   if (filters && typeof POSTS !== "undefined") {
@@ -163,7 +226,7 @@
     var initialTopic = new URLSearchParams(location.search).get("topic");
     function filterPosts(topic, updateUrl) {
       var list = sortedPosts().filter(function (post) { return topic === "All" || post.topic === topic; });
-      document.getElementById("all-posts").innerHTML = list.map(cardHtml).join("");
+      document.getElementById("all-posts").innerHTML = list.map(rowHtml).join("");
       document.getElementById("post-count").textContent = list.length + (list.length === 1 ? " post" : " posts");
       filters.querySelectorAll("button").forEach(function (button) {
         button.setAttribute("aria-pressed", String(button.textContent === topic));

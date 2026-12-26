@@ -94,6 +94,13 @@ Set a post's `topic` to Research, Trading Journal, or Field Notes. Reading notes
 Research download files under `research/acquisitions/` reproduce statistics from saved returns only. They do not reconstruct the original collection or pricing pipeline. Keep original and derived data separate.
 
 ## Appearance
-The site uses a single navy palette. The theme switcher and preference scripts were removed. Homepage selections retain the three featured project cards; no entrance animations are applied.
+Home has a spotlight story, written by hand in `index.html`, and a growth curve drawn from `posts.js`. A post can carry a small journal chart through `spark` (`values`, `label`, optional `"tone": "gold"`); only use numbers printed in that post. `<aside class="pullquote" aria-hidden="true">` repeats a line from the post and is left out of reading times. `tools.html` lists the tools. To update the scoreboard once a month, run `python3 scripts/scoreboard.py` on the computer with the paper-trading bot; it only reads the bot's files and saves totals, never coin names. `calculator.html` runs on `assets/js/calculator.js`, where the example jobs are listed at the top.
+
+The site uses a single light "Ledger" palette, set at the end of `style.css`. The theme switcher and preference scripts were removed. Homepage selections retain the three featured project cards; no entrance animations are applied.
 
 For substantive corrections, add `updated` (YYYY-MM-DD) and `revision` (a factual summary of what changed) to the post entry and run the refresh script. Keep the original publication date.
+
+## Drafts and entry numbers
+
+- `"draft": true` on a post in `assets/js/posts.js` keeps it out of every list and the feed. To publish, set the date, delete that line and the `noindex` line in the post, add the page to `sitemap.xml`, then run `python3 scripts/refresh.py`.
+- Entry numbers ("No. 15") come from the dates. `refresh.py` writes them into the posts.

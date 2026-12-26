@@ -1,6 +1,25 @@
 // Published entries. Run python3 scripts/refresh.py after editing.
 var POSTS = [
   {
+    "title": "Clemson or USC: What Families Actually Pay",
+    "date": "2026-12-26",
+    "url": "posts/clemson-or-usc.html",
+    "excerpt": "I counted 980 decision posts from three local high schools. Almost half picked Clemson or USC, and one of them cost less at every income.",
+    "topic": "Research",
+    "readingMinutes": 5,
+    "spark": {
+      "values": [
+        209,
+        2745,
+        2756,
+        2916,
+        2145
+      ],
+      "tone": "gold",
+      "label": "USC minus Clemson, by income"
+    }
+  },
+  {
     "title": "I Built a Study Site. My School Wanted a Fishing Game.",
     "date": "2026-12-25",
     "url": "posts/i-built-a-study-site.html",
@@ -16,7 +35,18 @@ var POSTS = [
     "url": "posts/cash-vs-stock-45-deals.html",
     "excerpt": "A comparison of cash- and stock-funded acquisitions, and the classification error that made me revisit the sample.",
     "topic": "Research",
-    "readingMinutes": 4
+    "readingMinutes": 4,
+    "spark": {
+      "values": [
+        0.77,
+        -3.75,
+        1.08,
+        -3.64,
+        0.95,
+        -4.26
+      ],
+      "label": "Cash vs. stock, 3 windows"
+    }
   },
   {
     "title": "A Month Testing My Memecoin Screener",
@@ -24,7 +54,18 @@ var POSTS = [
     "url": "posts/i-built-a-tool-to-grade-memecoins.html",
     "excerpt": "Building a memecoin screener, testing where its score could be manipulated, and deciding which proposed fixes to reject.",
     "topic": "Research",
-    "readingMinutes": 8
+    "readingMinutes": 8,
+    "spark": {
+      "values": [
+        25,
+        20,
+        25,
+        15,
+        15
+      ],
+      "tone": "gold",
+      "label": "Five score weights"
+    }
   },
   {
     "title": "Why One PE Investor Sticks to Aerospace and Defense",
@@ -42,7 +83,23 @@ var POSTS = [
     "url": "posts/pfizer-buys-its-growth.html",
     "excerpt": "An event study of eleven Pfizer acquisitions. Payment types showed different returns, but the small sample leaves uncertainty.",
     "topic": "Research",
-    "readingMinutes": 5
+    "readingMinutes": 6,
+    "spark": {
+      "values": [
+        6.47,
+        5.36,
+        4.15,
+        1.2,
+        1.12,
+        0.57,
+        0.42,
+        -0.28,
+        -0.32,
+        -9.57,
+        -11.13
+      ],
+      "label": "11 deals, 3-day reaction"
+    }
   },
   {
     "title": "Doing the Math on the 100-Hour Week",
@@ -50,7 +107,17 @@ var POSTS = [
     "url": "posts/doing-the-math-on-the-100-hour-week.html",
     "excerpt": "Checking my assumptions about junior bankers' hours, compensation, and the tradeoffs of the job.",
     "topic": "Field Notes",
-    "readingMinutes": 4
+    "readingMinutes": 4,
+    "spark": {
+      "values": [
+        45,
+        50,
+        65,
+        95
+      ],
+      "tone": "gold",
+      "label": "$/hour: bank, consult, tech range"
+    }
   },
   {
     "title": "How I'd Run My Own Firm",
@@ -58,7 +125,19 @@ var POSTS = [
     "url": "posts/how-id-run-my-own-firm.html",
     "excerpt": "A proposed investment approach, two tools I built, and the parts I have yet to test.",
     "topic": "Research",
-    "readingMinutes": 11
+    "readingMinutes": 11,
+    "spark": {
+      "values": [
+        20,
+        20,
+        20,
+        20,
+        14,
+        6
+      ],
+      "tone": "gold",
+      "label": "The core, six funds"
+    }
   },
   {
     "title": "Backtesting a Moving-Average Rule on Crude Oil",
@@ -66,7 +145,14 @@ var POSTS = [
     "url": "posts/the-rule-doesnt-care-what-you-want.html",
     "excerpt": "Testing a moving-average rule on eighteen years of crude oil futures data, and examining why it lagged buy-and-hold.",
     "topic": "Research",
-    "readingMinutes": 3
+    "readingMinutes": 3,
+    "spark": {
+      "values": [
+        -23,
+        -1
+      ],
+      "label": "Rule vs. buy and hold"
+    }
   },
   {
     "title": "Looking Back at My Losing Gold Trades",
@@ -76,7 +162,14 @@ var POSTS = [
     "url": "posts/an-autopsy-of-a-losing-book.html",
     "excerpt": "Thirteen simulated gold trades, a losing account, and the limits of what a directional breakdown can explain.",
     "topic": "Trading Journal",
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "spark": {
+      "values": [
+        -1275,
+        775
+      ],
+      "label": "Longs vs. shorts"
+    }
   },
   {
     "title": "Putting Diversification Into Numbers",
@@ -84,7 +177,16 @@ var POSTS = [
     "url": "posts/turning-eggs-in-one-basket-into-math.html",
     "excerpt": "Building a five-year portfolio model and tracing the bugs behind the first version of the chart.",
     "topic": "Research",
-    "readingMinutes": 4
+    "readingMinutes": 4,
+    "spark": {
+      "values": [
+        20,
+        10,
+        12.45
+      ],
+      "tone": "gold",
+      "label": "Two assets, then the mix"
+    }
   },
   {
     "title": "What trading and investing have each taught me",

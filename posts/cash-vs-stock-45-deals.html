@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cash vs. Stock: What I Found in 45 Acquisitions · Compounding</title>
   <meta name="description" content="A comparison of cash- and stock-funded acquisitions, and the classification error that made me revisit the sample." />
-  <meta name="theme-color" content="#15243b" />
+  <meta name="theme-color" content="#e9f0e4" />
   <link rel="icon" href="../favicons/favicon.ico" sizes="any" />
   <link rel="icon" href="../favicons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="16x16" href="../favicons/favicon-16.png" />
@@ -29,8 +29,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=20260905" />
+  <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227" />
 <link rel="alternate" type="application/rss+xml" title="Compounding RSS" href="../feed.xml" />
 <meta property="article:modified_time" content="2026-09-05" />
 </head>
@@ -58,6 +58,7 @@
         <ul class="site-nav__list">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../journal.html" class="is-active" aria-current="page">Journal</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
@@ -71,16 +72,17 @@
       <header class="post__header">
         <a class="post__back" href="../journal.html">Journal</a>
         <h1 class="post__title">Cash vs. Stock: What I Found in 45 Acquisitions</h1>
-        <p class="post__byline">
+        <p class="post__byline"><span class="post__no">No. 14</span>
           <time datetime="2026-08-31">August 31, 2026</time> &middot; Liam Rodgers
         </p>
       </header>
         <p class="post__reading section__note">Research · About 4 min read</p>
 
       <div class="post__body">
+        <div class="callout"><p class="callout__label">The short version</p><p>In the 37 deals with a usable three-day return, buyers who paid cash beat buyers who paid with stock by 4.52 percentage points. 34 of the 45 cash or stock labels still have no completed check, so I treat this as a pattern to test, not a finding.</p><p><a href="#methodology">Data and reproduction</a></p></div>
         <p>My <a href="pfizer-buys-its-growth.html">Pfizer study</a> raised a question: would a difference between cash- and stock-funded acquisitions appear in a broader sample? The saved dataset contains 45 candidate events. Its corrected figures show a gap, but an audit also exposed limits in the classifications and event dates.</p>
         <h2>What can be reproduced</h2>
-        <p>The table below can be reproduced from the saved cumulative abnormal returns (CARs) after changing Coeur Mining's financing label from cash to stock. The original saved file still had the old label. Both versions are available below, so the correction is visible.</p>
+        <p>The table below can be reproduced from the saved <a href="../words.html#cumulative-abnormal-return-car">cumulative abnormal returns (CARs)</a> after changing Coeur Mining's financing label from cash to stock. The original saved file still had the old label. Both versions are available below, so the correction is visible.</p>
         <p>Each window uses fewer than 45 observations because some return values are missing. The cash and stock counts shown here are the observations used in each comparison.</p>
 <div class="table-wrap">
         <table>
@@ -123,7 +125,7 @@
       <aside class="revision-note" aria-label="Revision note"><p><strong>Updated <time datetime="2026-09-05">September 5, 2026</time></strong></p><p>Added the actual sample counts for each window, confidence intervals, and downloadable original and corrected data. Clarified that eleven of the twelve selected entries had reported financing checks, removed the unconfirmed 54% filtering figure, and narrowed the conclusions. The previously published group means and gap p-values are unchanged.</p></aside>
 
       <footer class="post__footer">
-        <div class="read-next"><p class="eyebrow">Read next</p><a href="i-built-a-tool-to-grade-memecoins.html">A Month Testing My Memecoin Screener</a></div>
+        <div class="read-next"><p class="eyebrow">Read next</p><a href="clemson-or-usc.html">Clemson or USC: What Families Actually Pay</a></div>
         <a class="button button--ghost" href="../journal.html">Back to the journal</a>
       </footer>
     </article>
@@ -136,6 +138,7 @@
         <ul class="site-footer__nav">
           <li><a href="../journal.html">Journal</a></li>
           <li><a href="../reading-list.html">Reading List</a></li>
+          <li><a href="../tools.html">Tools</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li><a href="../feed.xml">RSS feed</a></li>
@@ -145,7 +148,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=20260905"></script>
+  <script src="../assets/js/main.js?v=20261227"></script>
   <script data-goatcounter="https://compoundingwithliam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
