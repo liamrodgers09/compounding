@@ -3,7 +3,7 @@
    One stylesheet for the whole site. Edit the variables in :root to
    re-skin everything (colors, fonts, spacing) in one place.
 
-   The Ledger look (green worksheet paper, red rules) is set at the end of the
+   The Ledger look (cream paper, purple ink and rules) is set at the end of the
    file, under "Ledger". Change its variables to change the whole site.
    ========================================================================= */
 
@@ -1632,19 +1632,19 @@ main, .brand, .reveal.is-visible { animation: none !important; }
    ========================================================================= */
 :root {
   color-scheme: light;
-  --bg: #e9f0e4; --surface: #f5f8f1; --navy: #17382b; --navy-soft: #0d251b;
-  --ink: #22312a; --ink-soft: #46574e; --muted: #596a60; --line: #b9cdb8;
-  --accent: #b3372f; --accent-dark: #a02c25; --accent-soft: #f5f8f1;
-  --gain: #2d7a55; --loss: #b3372f; --header-bg: rgba(233, 240, 228, .94);
-  --cta-bg: #17382b; --cta-bg-hover: #0d251b; --cta-text: #f5f8f1;
-  --footer-bg: #17382b; --footer-text: #c9d9ca; --footer-strong: #fff; --footer-note: #9db5a3;
-  --callout-border: #b9cdb8; --callout-text: #46574e; --radius: 0px;
+  --bg: #f6efdf; --surface: #fcf8ee; --navy: #331a4d; --navy-soft: #210f35;
+  --ink: #2a2233; --ink-soft: #50465e; --muted: #695e75; --line: #d8cab2;
+  --accent: #7a3fa8; --accent-dark: #5f2c8a; --accent-soft: #fcf8ee;
+  --gain: #2d7a55; --loss: #b3372f; --header-bg: rgba(246, 239, 223, .94);
+  --cta-bg: #331a4d; --cta-bg-hover: #210f35; --cta-text: #fcf8ee;
+  --footer-bg: #331a4d; --footer-text: #d9cce6; --footer-strong: #fff; --footer-note: #ab98c0;
+  --callout-border: #d8cab2; --callout-text: #50465e; --radius: 0px;
   --shadow-sm: none; --shadow-md: none;
   --font-serif: "Besley", Georgia, serif; --font-sans: "Public Sans", system-ui, sans-serif;
 }
 .hero, .page-head {
-  background: linear-gradient(90deg, transparent calc(50% - 32.6rem), #d79c94 0 calc(50% - 32.5rem), transparent 0 calc(50% - 32.3rem), #d79c94 0 calc(50% - 32.2rem), transparent 0),
-    repeating-linear-gradient(transparent 0 31px, #cfdfcc 31px 32px);
+  background: linear-gradient(90deg, transparent calc(50% - 32.6rem), #b9a0cf 0 calc(50% - 32.5rem), transparent 0 calc(50% - 32.3rem), #b9a0cf 0 calc(50% - 32.2rem), transparent 0),
+    repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px);
 }
 .hero__title, .page-head__title, .post__title { font-weight: 600; letter-spacing: -.025em; }
 /* Totals get the bookkeeper's double underline */
@@ -1652,16 +1652,16 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 .calc__results .calc__big { border-bottom-width: 9px; margin-bottom: 1.2rem; }
 .post-rows, .pullquote { border-top: 2px solid var(--navy); }
 .pullquote { border-bottom: 5px double var(--navy); }
-.post-row__main { border-left: 1px solid #d79c94; padding-left: 1.4rem; }
+.post-row__main { border-left: 1px solid #b9a0cf; padding-left: 1.4rem; }
 .post__body p, .prose p, .prose li { font-size: 1.06rem; }
-.is-sleep, .vbar__track i { background: #5d8a73; }
+.is-sleep, .vbar__track i { background: #9a7fb8; }
 .is-work, .vbar.is-mine .vbar__track i { background: var(--navy); }
 
 .mini-calc__out b { display: inline-block; line-height: 1; }
 
-/* Red ink means a loss here, so growth and neutral bars are green */
-.growth path, .growth__dot { stroke: var(--gain); }
-.growth .growth__area { fill: var(--gain); fill-opacity: .13; }
+/* Red and green are kept for losses and gains, so growth is purple */
+.growth path, .growth__dot { stroke: var(--accent); }
+.growth .growth__area { fill: var(--accent); fill-opacity: .13; }
 .spark--gold { fill: var(--navy); }
 .field input[type="range"] { --accent: var(--navy); }
 
@@ -1712,7 +1712,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 .words { margin: 0; border-top: 2px solid var(--navy); }
 .word { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
 .word dt { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.3; color: var(--navy); }
-.word dd { margin: 0; padding-left: 1.4rem; border-left: 1px solid #d79c94; }
+.word dd { margin: 0; padding-left: 1.4rem; border-left: 1px solid #b9a0cf; }
 .word dd p { margin: 0 0 .4rem; max-width: 40rem; }
 .word dd a { font-size: .9rem; }
 
@@ -1736,7 +1736,7 @@ main, .brand, .reveal.is-visible { animation: none !important; }
 main { overflow-x: clip; }
 .post { padding-top: 0; --margin: calc(50% - 23.1rem); }
 .post__header { position: relative; padding-block: clamp(2rem, 5vw, 3.2rem) 1.4rem; margin-bottom: 1.4rem; }
-.post__header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, transparent var(--margin), #d79c94 var(--margin) calc(var(--margin) + 1px), transparent 0 calc(var(--margin) + 4px), #d79c94 0 calc(var(--margin) + 5px), transparent 0), repeating-linear-gradient(transparent 0 31px, #cfdfcc 31px 32px); }
+.post__header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, transparent var(--margin), #b9a0cf var(--margin) calc(var(--margin) + 1px), transparent 0 calc(var(--margin) + 4px), #b9a0cf 0 calc(var(--margin) + 5px), transparent 0), repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px); }
 .post { position: relative; z-index: 0; }
 .post__footer { max-width: var(--measure); }
 .post__body .callout p { margin: 0; }
@@ -1751,7 +1751,7 @@ main { overflow-x: clip; }
 }
 @media (max-width: 800px) { .post { --margin: 7px; } }
 @media (max-width: 1120px) {
-  .hero, .page-head { background: linear-gradient(90deg, transparent 7px, #d79c94 7px 8px, transparent 8px 11px, #d79c94 11px 12px, transparent 12px), repeating-linear-gradient(transparent 0 31px, #cfdfcc 31px 32px); }
+  .hero, .page-head { background: linear-gradient(90deg, transparent 7px, #b9a0cf 7px 8px, transparent 8px 11px, #b9a0cf 11px 12px, transparent 12px), repeating-linear-gradient(transparent 0 31px, #e8dcc4 31px 32px); }
 }
 @media (max-width: 700px) {
   .race text { font-size: 19px; }

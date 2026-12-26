@@ -5,12 +5,12 @@
   if (!el || typeof SCOREBOARD === "undefined" || !SCOREBOARD.length) return;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ROWS = [
-    ["sp500", "The boring one", "Everything in an S&P 500 fund, then left alone.", "#17382b"],
-    ["core", "The core plan", "70% S&P 500, 20% Bitcoin, 10% cash.", "#5d8a73"],
+    ["sp500", "The boring one", "Everything in an S&P 500 fund, then left alone.", "#331a4d"],
+    ["core", "The core plan", "70% S&P 500, 20% Bitcoin, 10% cash.", "#9a7fb8"],
     ["mine", "My picks", "Memecoins I bought and sold by hand.", "#b3372f"],
-    ["twin", "Random vs. my picks", "A random coin bought each time I pick one. What my picks have to beat.", "#6b5b95"],
+    ["twin", "Random vs. my picks", "A random coin bought each time I pick one. What my picks have to beat.", "#2f7d7a"],
     ["bots", "My bots", "Five sets of memecoin rules, added together.", "#9a6412"],
-    ["random", "Random vs. my bots", "One coin bought at random every 10 minutes. What my bots have to beat.", "#7b8a82"]
+    ["random", "Random vs. my bots", "One coin bought at random every 10 minutes. What my bots have to beat.", "#8a8491"]
   ];
   function day(iso) { var p = iso.split("-"); return MONTHS[p[1] - 1] + " " + Number(p[2]) + ", " + p[0]; }
   function change(r) { return (100 * (r.value - r.start)) / r.start; }
