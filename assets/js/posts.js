@@ -10,16 +10,8 @@ var POSTS = [
     "readingMinutes": 6
   },
   {
-    "title": "FOMO Used to Be a Feeling. Now People Are Using It to Make Millions Off Crypto.",
-    "date": "2026-12-26",
-    "url": "posts/fomo-used-to-be-a-feeling.html",
-    "excerpt": "Fomo took the hardest parts of trading onchain and hid them behind a social feed. Here is why that works, who is making the money, and what a small trade really costs.",
-    "topic": "Field Notes",
-    "readingMinutes": 6
-  },
-  {
     "title": "Clemson or USC: What Families Actually Pay",
-    "date": "2026-12-26",
+    "date": "2026-12-28",
     "url": "posts/clemson-or-usc.html",
     "excerpt": "I counted 980 decision posts from three local high schools. Almost half picked Clemson or USC, and one of them cost less at every income.",
     "topic": "Research",
@@ -35,6 +27,14 @@ var POSTS = [
       "tone": "gold",
       "label": "USC minus Clemson, by income"
     }
+  },
+  {
+    "title": "FOMO Used to Be a Feeling. Now People Are Using It to Make Millions Off Crypto.",
+    "date": "2026-12-26",
+    "url": "posts/fomo-used-to-be-a-feeling.html",
+    "excerpt": "Fomo took the hardest parts of trading onchain and hid them behind a social feed. Here is why that works, who is making the money, and what a small trade really costs.",
+    "topic": "Field Notes",
+    "readingMinutes": 6
   },
   {
     "title": "I Built a Study Site. My School Wanted a Fishing Game.",
