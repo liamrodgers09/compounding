@@ -103,6 +103,29 @@
     return next;
   }
 
+  /* Moves a list of numbers from what is on screen to new values, then stops.
+     Snaps on the first draw, in hidden tabs, and when motion is turned off. */
+  var still = root.matchMedia ? root.matchMedia("(prefers-reduced-motion: reduce)") : { matches: true };
+  function glide(draw) {
+    var shown = null, frame;
+    return function (next) {
+      cancelAnimationFrame(frame);
+      if (!shown || shown.length !== next.length || still.matches || document.hidden) {
+        shown = next.slice();
+        draw(shown);
+        return;
+      }
+      var from = shown.slice(), began = null;
+      frame = requestAnimationFrame(function step(now) {
+        if (began === null) began = now;
+        var t = Math.min(1, (now - began) / 320), e = 1 - Math.pow(1 - t, 3);
+        shown = t === 1 ? next.slice() : next.map(function (v, i) { return from[i] + (v - from[i]) * e; });
+        draw(shown);
+        if (t < 1) frame = requestAnimationFrame(step);
+      });
+    };
+  }
+
   /* One slider with a box you can type in. The box may go past the slider. */
   function fieldHtml(f, prefix) {
     var id = prefix + f.key;
@@ -300,6 +323,18 @@
       $("r-extra").innerHTML = "<h2>" + title + '</h2><p class="calc__mid">' + big + "</p><p>" + text + "</p>";
     }
 
+    var glideRate = glide(function (v) {
+      $("r-hourly").textContent = rate(v[0]);
+      $("r-bar").textContent = rate(v[0]);
+    });
+    var glideBars = glide(function (v) {
+      var top = Math.max(v[0], v[1]) || 1;
+      $("vs-bars").querySelectorAll(".vbar__track").forEach(function (track, i) {
+        track.firstChild.style.width = (100 * v[i]) / top + "%";
+        track.lastChild.textContent = rate(v[i]);
+      });
+    });
+
     function renderVersus(mine) {
       var own = vsId === "own";
       $("vs-fields").hidden = !own;
@@ -309,15 +344,14 @@
       var theirs = compute(other);
       var myName = active ? preset(active).name : "Your job";
       var theirName = own ? "The other job" : preset(vsId).name;
-      var top = Math.max(mine.hourly, theirs.hourly) || 1;
       $("vs-bars").innerHTML = [[myName, mine, "is-mine"], [theirName, theirs, ""]].map(function (row) {
         return (
           '<div class="vbar ' + row[2] + '"><p class="vbar__name">' + row[0] +
           " <span>" + dollars(row[1].pay) + " a year, " + num(row[1].perWeek) + " hours a week</span></p>" +
-          '<div class="vbar__track"><i style="width:' + (100 * row[1].hourly) / top + '%"></i><b>' +
-          rate(row[1].hourly) + "</b></div></div>"
+          '<div class="vbar__track"><i></i><b></b></div></div>'
         );
       }).join("");
+      glideBars([mine.hourly, theirs.hourly]);
       var need = theirs.hourly * mine.hours;
       var line;
       if (Math.abs(theirs.hourly - mine.hourly) < 0.5) {
@@ -344,8 +378,7 @@
 
       var r = compute(state);
       $("r-label").textContent = active ? preset(active).name + ", per hour" : "Your real hourly pay";
-      $("r-hourly").textContent = rate(r.hourly);
-      $("r-bar").textContent = rate(r.hourly);
+      glideRate([r.hourly]);
       $("r-sub").textContent = dollars(r.pay) + " a year ÷ " + num(r.hours) + " hours" + (state.commute ? ", commute included" : "");
       renderExtra(r);
       renderWeek();
@@ -382,7 +415,7 @@
       '<p class="mini-calc__title">Your turn to divide</p>' +
       '<p class="mini-calc__out"><b></b> an hour</p>' +
       '<div class="mini-calc__fields" id="mini-' + index + '"></div>' +
-      '<a class="card__cta" href="' + page + '">Add crunch weeks, a commute, or another job &#8594;</a>';
+      '<a class="card__cta" href="' + page + '">Add crunch weeks, a commute, or another job <span class="card__arrow">&#8594;</span></a>';
     var out = el.querySelector(".mini-calc__out b");
     var more = el.querySelector("a");
     var sync = wireFields(
@@ -394,9 +427,10 @@
       function () { return state; },
       update
     );
+    var glideOut = glide(function (v) { out.textContent = rate(v[0]); });
     function update(typing) {
       sync(typing);
-      out.textContent = rate(state.salary / (state.normal * 50));
+      glideOut([state.salary / (state.normal * 50)]);
       more.setAttribute("href", page + encode({
         mode: "salary", salary: state.salary, bonus: 0, normal: state.normal, crunch: state.normal,
         crunchWeeks: 0, weeks: 50, commute: 0, sleep: 7
@@ -406,7 +440,7 @@
   }
 
   // Shared with compounding.js
-  root.PayTools = { wireFields: wireFields, dollars: dollars };
+  root.PayTools = { wireFields: wireFields, dollars: dollars, glide: glide };
 
   if (document.getElementById("calc-app")) fullPage();
   document.querySelectorAll("[data-mini-calc]").forEach(mini);

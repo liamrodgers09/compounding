@@ -21,6 +21,14 @@
       "Is the private equity seat at the end of the banking track actually the job I think it is?"
   };
 
+  /* =====================================================================
+     EMAIL LIST
+     Put your Buttondown username between the quotes to turn on the
+     "email me new posts" box. While it is "", visitors never see the box;
+     it only shows in the preview on this computer.
+     ===================================================================== */
+  var EMAIL_LIST = "compounding";
+
   /* ---------- Mobile navigation toggle -------------------------------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -157,7 +165,7 @@
       '<p class="post-row__date"><b>No. ' + entryNumber(post) + '</b><time datetime="' + escapeHtml(post.date) + '">' +
       escapeHtml(formatDate(post.date)) + "</time><span>" + escapeHtml(post.topic || "") +
       (post.readingMinutes ? ", " + post.readingMinutes + " min" : "") + "</span></p>" +
-      '<div class="post-row__main"><h3>' + escapeHtml(post.title) + "</h3><p>" +
+      '<div class="post-row__main"><h3>' + '<span class="slide-line">' + escapeHtml(post.title) + "</span></h3><p>" +
       escapeHtml(post.excerpt) + "</p></div>" +
       '<div class="post-row__spark">' + sparkHtml(post.spark) + "</div>" +
       "</a></article>"
@@ -191,17 +199,21 @@
       }
       return d;
     };
+    // The curve draws itself on the first visit of a session, then stays put
+    var fresh = false;
+    try { fresh = !sessionStorage.getItem("curve"); sessionStorage.setItem("curve", "1"); } catch (error) { /* storage is off */ }
+    growth.classList.toggle("is-drawing", fresh);
     growth.innerHTML =
       '<svg viewBox="0 0 420 300" role="group" aria-label="Every post so far, oldest to newest">' +
       '<path class="growth__base" d="M14 286H406"/>' +
       '<path class="growth__area" d="' + trace(0, 0.8) + "L" + point(0.8)[0] + ' 286L14 286Z"/>' +
-      '<path class="growth__line" d="' + trace(0, 0.8) + '"/>' +
+      '<path class="growth__line" pathLength="1" d="' + trace(0, 0.8) + '"/>' +
       '<path class="growth__next" d="' + trace(0.8, 1) + '"/>' +
       ordered.map(function (post, i) {
         var q = point(total > 1 ? 0.03 + (0.77 * i) / (total - 1) : 0.8);
         var last = i === total - 1;
         return (
-          '<a href="' + escapeHtml(post.url) + '" data-title="' + escapeHtml(post.title) + '" aria-label="' + escapeHtml(post.title) + '">' +
+          '<a href="' + escapeHtml(post.url) + '" data-title="' + escapeHtml(post.title) + '" aria-label="' + escapeHtml(post.title) + '" style="--at:' + (total > 1 ? i / (total - 1) : 1).toFixed(3) + '">' +
           '<circle class="growth__hit" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="11"/>' +
           '<circle class="growth__dot' + (last ? " is-last" : "") + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (last ? 7 : 4.5) + '"/></a>'
         );
@@ -219,6 +231,34 @@
       dot.addEventListener("blur", reset);
     });
   }
+
+  /* ---------- Dot grid: <figure data-dots="4"> lights the last 4 of 1,000.
+     The picture stays in the page for feeds and for readers without JS. --- */
+  document.querySelectorAll("figure[data-dots]").forEach(function (figure) {
+    var img = figure.querySelector("img");
+    var lit = Number(figure.getAttribute("data-dots"));
+    var dots = "";
+    for (var i = 0; i < 1000; i++) {
+      var on = i >= 1000 - lit;
+      dots += '<circle cx="' + (10 + (i % 40) * 20) + '" cy="' + (10 + Math.floor(i / 40) * 20) + '" r="' + (on ? 7 : 4.6) +
+        '" class="' + (on ? "is-lit" : "") + '" style="--d:' + (on ? 1900 + (i - 1000 + lit) * 260 : Math.round(i * 1.7)) + 'ms"/>';
+    }
+    var box = document.createElement("div");
+    box.className = "dots";
+    box.innerHTML = '<svg viewBox="0 0 800 500" role="img" aria-label="' + escapeHtml(img.alt) + '">' + dots + "</svg>" +
+      '<ul><li><i></i>' + (1000 - lit) + " made less than $10,000, or lost money</li><li><i class=\"is-lit\"></i><b>" + lit +
+      " made more than $10,000</b></li><li>To find one millionaire, you would need 46 of these grids.</li></ul>";
+    img.replaceWith(box);
+    if (!("IntersectionObserver" in window)) return;
+    box.classList.add("is-waiting");
+    var watch = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      watch.disconnect();
+      box.classList.remove("is-waiting");
+      box.classList.add("is-filling");
+    }, { threshold: 0.35 });
+    watch.observe(box);
+  });
 
   var filters = document.getElementById("topic-filters");
   if (filters && typeof POSTS !== "undefined") {
@@ -248,6 +288,36 @@
     readingLink.href = "reading-list.html"; readingLink.className = "topic-filter"; readingLink.textContent = "Reading notes ↗";
     filters.appendChild(readingLink);
     filterPosts(topics.indexOf(initialTopic) >= 0 ? initialTopic : "All", false);
+  }
+
+  /* ---------- "Email me new posts" box --------------------------------- */
+  var previewing = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  var postEnd = document.querySelector(".post__footer");
+  var recent = document.getElementById("recent-posts");
+  if ((EMAIL_LIST || previewing) && (postEnd || recent)) {
+    var signup = document.createElement("section");
+    signup.className = "signup";
+    signup.setAttribute("aria-labelledby", "signup-title");
+    signup.innerHTML =
+      '<div class="signup__text"><h2 class="signup__title" id="signup-title">Get new posts by email</h2>' +
+      "<p>I will send you one when I publish something. That is it.</p></div>" +
+      '<form class="signup__form" method="post" target="_blank">' +
+      '<label class="signup__label" for="signup-email">Your email</label>' +
+      '<div class="signup__row"><input id="signup-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" />' +
+      '<input type="hidden" name="embed" value="1" />' +
+      '<button class="button" type="submit">Email me new posts</button></div>' +
+      '<p class="signup__note" role="status">Only used for new posts. Unsubscribe whenever. Sent through <a href="https://buttondown.com/legal/privacy">Buttondown</a>.</p></form>';
+    var signupForm = signup.querySelector("form");
+    if (EMAIL_LIST) {
+      signupForm.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(EMAIL_LIST);
+    } else {
+      signupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        signup.querySelector(".signup__note").textContent = "Preview only. This is not connected yet, so nothing was sent.";
+      });
+    }
+    if (postEnd) postEnd.insertBefore(signup, postEnd.firstChild);
+    else recent.parentNode.appendChild(signup);
   }
 
 })();

@@ -70,7 +70,7 @@ var POSTS = [
     "url": "posts/i-built-a-tool-to-grade-memecoins.html",
     "excerpt": "Building a memecoin screener, testing where its score could be manipulated, and deciding which proposed fixes to reject.",
     "topic": "Research",
-    "readingMinutes": 8,
+    "readingMinutes": 7,
     "spark": {
       "values": [
         25,

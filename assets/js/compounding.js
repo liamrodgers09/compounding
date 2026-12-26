@@ -45,6 +45,48 @@
     return "$" + Math.round(n);
   }
 
+  var glideMoney = root.PayTools.glide(function (v) {
+    $("race-big").textContent = dollars(v[0]);
+    $("race-bar").textContent = dollars(v[0]);
+    $("race-bar2").textContent = dollars(v[1]);
+    $("race-gap").textContent = dollars(v[2]);
+  });
+  var glideSplit = root.PayTools.glide(function (v) {
+    $("race-split").innerHTML = '<i style="width:' + v[0] + '%"></i><i style="width:' + (100 - v[0]) + '%"></i>';
+  });
+
+  /* Chart. Both curves are resampled to the same number of points, so one
+     shape can move into the next even when the number of years changes. */
+  var W = 520, H = 260, L = 48, B = 28, T = 10, STEPS = 60;
+  function resample(list) {
+    var out = [];
+    for (var i = 0; i <= STEPS; i++) {
+      var at = ((list.length - 1) * i) / STEPS, k = Math.min(list.length - 1, Math.floor(at)), n = list[Math.min(list.length - 1, k + 1)];
+      out.push(list[k] + (n - list[k]) * (at - k));
+    }
+    return out;
+  }
+  // v: top of the scale, where the second line starts (0 to 1), then both curves
+  var glideChart = root.PayTools.glide(function (v) {
+    var top = v[0], from = v[1], floor = H - B;
+    var y = function (n) { return floor - ((floor - T) * n) / top; };
+    var line = function (start, left) {
+      var d = "";
+      for (var i = 0; i <= STEPS; i++) {
+        d += (i ? "L" : "M") + (L + (W - L - 6) * (left + ((1 - left) * i) / STEPS)).toFixed(1) + " " + y(v[start + i]).toFixed(1);
+      }
+      return d;
+    };
+    var now = line(2, 0);
+    $("race-chart").innerHTML = [0, 0.5, 1].map(function (f) {
+      return '<line x1="' + L + '" x2="' + W + '" y1="' + y(top * f) + '" y2="' + y(top * f) + '"/><text x="' + (L - 8) + '" y="' + (y(top * f) + 4) + '" text-anchor="end">' + short(top * f) + "</text>";
+    }).join("") +
+      '<path class="race__fill" d="' + now + "L" + (W - 6) + " " + floor + "L" + L + " " + floor + 'Z"/>' +
+      '<path class="race__later" d="' + line(3 + STEPS, from) + '"/><path class="race__now" d="' + now + '"/>' +
+      '<text x="' + L + '" y="' + (H - 6) + '">Age ' + ages[0] + '</text><text x="' + (W - 6) + '" y="' + (H - 6) + '" text-anchor="end">Age ' + ages[1] + "</text>";
+  });
+  var ages = [0, 0];
+
   function render(typing) {
     // Ages that cannot work together are nudged into range
     var age = Math.round(state.age);
@@ -68,13 +110,10 @@
     sync(typing);
 
     $("race-label").textContent = "By age " + end + ", starting at " + age;
-    $("race-big").textContent = dollars(a);
-    $("race-bar").textContent = dollars(a);
-    $("race-bar2").textContent = dollars(b);
+    glideMoney([a, b, a - b]);
     $("race-sub").textContent = "Starting at " + (age + wait) + " instead: " + dollars(b);
     $("race-k1").textContent = "Start at " + age;
     $("race-k2").textContent = "Start at " + (age + wait);
-    $("race-gap").textContent = dollars(a - b);
     $("race-catch").textContent = Math.abs(rawNow[years] - rawLater[years - wait]) < 0.5
       ? "With these numbers, waiting costs nothing."
       : !isFinite(need)
@@ -82,22 +121,12 @@
       : "Waiting saves " + dollars(state.monthly * 12 * wait) + " in deposits. To catch up, the late starter would have to put away " + dollars(need) + " a month instead of " + dollars(state.monthly) + (real ? ", before adjusting for inflation." : ".");
 
     var growth = Math.max(0, rawNow[years] - put), whole = put + growth || 1;
-    $("race-split").innerHTML = '<i style="width:' + (100 * put) / whole + '%"></i><i style="width:' + (100 * growth) / whole + '%"></i>';
+    glideSplit([(100 * put) / whole]);
     $("race-from").textContent = "You put in " + dollars(put) + ". Growth added " + dollars(growth) + (real ? ", before adjusting for inflation." : ".");
 
-    var W = 520, H = 260, L = 48, B = 28, T = 10, top = Math.max.apply(null, now.concat(later, 1));
-    var x = function (i) { return L + ((W - L - 6) * i) / years; };
-    var y = function (v) { return H - B - ((H - B - T) * v) / top; };
-    var line = function (list, offset) {
-      return list.map(function (v, i) { return (i ? "L" : "M") + x(i + offset).toFixed(1) + " " + y(v).toFixed(1); }).join("");
-    };
-    var marks = [0, 0.5, 1].map(function (f) {
-      return '<line x1="' + L + '" x2="' + W + '" y1="' + y(top * f) + '" y2="' + y(top * f) + '"/><text x="' + (L - 8) + '" y="' + (y(top * f) + 4) + '" text-anchor="end">' + short(top * f) + "</text>";
-    }).join("");
-    $("race-chart").innerHTML = marks +
-      '<path class="race__fill" d="' + line(now, 0) + "L" + x(years) + " " + y(0) + "L" + x(0) + " " + y(0) + 'Z"/>' +
-      '<path class="race__later" d="' + line(later, wait) + '"/><path class="race__now" d="' + line(now, 0) + '"/>' +
-      '<text x="' + L + '" y="' + (H - 6) + '">Age ' + age + '</text><text x="' + (W - 6) + '" y="' + (H - 6) + '" text-anchor="end">Age ' + end + "</text>";
+    ages = [age, end];
+    var top = Math.max.apply(null, now.concat(later, 1));
+    glideChart([top, wait / years].concat(resample(now), resample(later)));
     $("race-chart").setAttribute("aria-label", "Starting at " + age + " reaches " + dollars(a) + ". Starting at " + (age + wait) + " reaches " + dollars(b) + ".");
     clearTimeout(timer);
     timer = setTimeout(function () { $("race-live").textContent = "Starting now: " + dollars(a) + ". Waiting: " + dollars(b); }, 700);

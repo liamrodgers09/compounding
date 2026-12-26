@@ -87,7 +87,7 @@ The existing repository is `liamrodgers09/compounding`. Publish approved changes
 
 ## September editorial update
 
-Run `python3 scripts/refresh.py` after editing articles or `assets/js/posts.js`. It refreshes reading-time estimates, related reading, and `feed.xml`. The static site still needs no build server or framework. RSS works with feed readers; it is not an email subscription.
+Run `python3 scripts/refresh.py` after editing articles or `assets/js/posts.js`. It refreshes reading-time estimates, related reading, and `feed.xml`. The static site still needs no build server or framework. RSS works with feed readers; it is not an email subscription. The "email me new posts" box is built in `assets/js/main.js`: set `EMAIL_LIST` to a Buttondown username to turn it on. While it is empty, only the local preview shows it.
 
 Set a post's `topic` to Research, Trading Journal, or Field Notes. Reading notes remain on the Reading List page. Homepage selected work is deliberately curated in `index.html`. The Journal filters use a shareable `?topic=` URL. Draft entries are excluded from rendered lists and RSS.
 
@@ -96,7 +96,7 @@ Research download files under `research/acquisitions/` reproduce statistics from
 ## Appearance
 Home has a spotlight story, written by hand in `index.html`, and a growth curve drawn from `posts.js`. A post can carry a small journal chart through `spark` (`values`, `label`, optional `"tone": "gold"`); only use numbers printed in that post. `<aside class="pullquote" aria-hidden="true">` repeats a line from the post and is left out of reading times. `tools.html` lists the tools. To update the scoreboard once a month, run `python3 scripts/scoreboard.py` on the computer with the paper-trading bot; it only reads the bot's files and saves totals, never coin names. `calculator.html` runs on `assets/js/calculator.js`, where the example jobs are listed at the top.
 
-The site uses a single light "Ledger" palette, set at the end of `style.css`. The theme switcher and preference scripts were removed. Homepage selections retain the three featured project cards; no entrance animations are applied.
+The site uses a single dark "Ledger" palette, set at the end of `style.css`. The theme switcher and preference scripts were removed. Homepage selections retain the three featured project cards; motion is limited to the "Motion" block at the end of `style.css` and `glide()` in `calculator.js`; there are no scroll reveals.
 
 For substantive corrections, add `updated` (YYYY-MM-DD) and `revision` (a factual summary of what changed) to the post entry and run the refresh script. Keep the original publication date.
 
